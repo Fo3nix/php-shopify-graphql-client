@@ -64,7 +64,7 @@ class ShopifyDiscountCodeBasic implements ShopifyHasRollouts
 
     
     /**
-     * Whether a customer can only use the discount once.
+     * Whether a customer can only use the discount once. Matched by account, or by email or phone for guests.
      *
      * @return bool
      */
@@ -366,7 +366,7 @@ class ShopifyDiscountCodeBasic implements ShopifyHasRollouts
 
     
     /**
-     * The maximum number of times the discount can be redeemed.
+     * The maximum number of times that each code can be redeemed, counted across all customers.
      * For unlimited usage, specify `null`.
      *
      * @return int

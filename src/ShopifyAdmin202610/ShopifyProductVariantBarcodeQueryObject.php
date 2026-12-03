@@ -17,6 +17,16 @@ class ShopifyProductVariantBarcodeQueryObject extends QueryObject
     const OBJECT_NAME = "ProductVariantBarcode";
 
     /**
+     * The date and time when the barcode record was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The associated standard that the barcode conforms to. Barcode types are validated against their
      * respective format standards. A `null` format denotes no type provided on write and the value is
      * stored as entered.

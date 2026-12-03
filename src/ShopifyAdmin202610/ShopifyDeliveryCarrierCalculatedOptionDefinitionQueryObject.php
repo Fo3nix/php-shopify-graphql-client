@@ -15,6 +15,16 @@ class ShopifyDeliveryCarrierCalculatedOptionDefinitionQueryObject extends QueryO
     const OBJECT_NAME = "DeliveryCarrierCalculatedOptionDefinition";
 
     /**
+     * The date and time when the shipping option was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The currency used for all money values in this shipping option.
      */
     public function selectCurrency(): static

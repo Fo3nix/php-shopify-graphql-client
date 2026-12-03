@@ -18,6 +18,7 @@ class ShopifyShopifyPaymentsBalanceTransaction implements ShopifyNode
     protected $amount;
     protected $associatedOrder;
     protected $associatedPayout;
+    protected $createdAt;
     protected $fee;
     protected $id;
     protected $net;
@@ -82,6 +83,17 @@ class ShopifyShopifyPaymentsBalanceTransaction implements ShopifyNode
     public function getAssociatedPayout(): ?ShopifyShopifyPaymentsBalanceTransactionAssociatedPayout
     {
         return $this->associatedPayout;
+    }
+
+    
+    /**
+     * The date and time when the balance transaction was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -208,6 +220,9 @@ class ShopifyShopifyPaymentsBalanceTransaction implements ShopifyNode
             if (isset($data['associatedPayout']) && $data['associatedPayout'] !== null) {
                 $instance->associatedPayout = ShopifyShopifyPaymentsBalanceTransactionAssociatedPayout::fromArray($data['associatedPayout']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['fee']) && $data['fee'] !== null) {
                 $instance->fee = ShopifyMoneyV2::fromArray($data['fee']);
             }
@@ -272,6 +287,9 @@ class ShopifyShopifyPaymentsBalanceTransaction implements ShopifyNode
             }
             if ($this->associatedPayout !== null) {
                 $data['associatedPayout'] = $this->associatedPayout->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->fee !== null) {
                 $data['fee'] = $this->fee->asArray();

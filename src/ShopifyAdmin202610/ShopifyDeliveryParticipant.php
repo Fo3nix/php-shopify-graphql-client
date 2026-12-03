@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryCarrierService;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryParticipantService;
 
@@ -14,6 +15,7 @@ class ShopifyDeliveryParticipant implements ShopifyNode
 {
     protected $adaptToNewServicesFlag;
     protected $carrierService;
+    protected $createdAt;
     protected $fixedFee;
     protected $id;
     protected $participantServices;
@@ -39,6 +41,17 @@ class ShopifyDeliveryParticipant implements ShopifyNode
     public function getCarrierService(): ?ShopifyDeliveryCarrierService
     {
         return $this->carrierService;
+    }
+
+    
+    /**
+     * The date and time when the participant was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -98,6 +111,9 @@ class ShopifyDeliveryParticipant implements ShopifyNode
             if (isset($data['carrierService']) && $data['carrierService'] !== null) {
                 $instance->carrierService = ShopifyDeliveryCarrierService::fromArray($data['carrierService']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['fixedFee']) && $data['fixedFee'] !== null) {
                 $instance->fixedFee = ShopifyMoneyV2::fromArray($data['fixedFee']);
             }
@@ -138,6 +154,9 @@ class ShopifyDeliveryParticipant implements ShopifyNode
             }
             if ($this->carrierService !== null) {
                 $data['carrierService'] = $this->carrierService->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->fixedFee !== null) {
                 $data['fixedFee'] = $this->fixedFee->asArray();

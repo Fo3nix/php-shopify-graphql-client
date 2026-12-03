@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCatalogHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCatalog;
+use Carbon\Carbon;
 
 /**
  * A rollout treatment change that sets a catalog to draft for the buyers the treatment serves, without changing the catalog's native status. Returned by [`RolloutTreatment.changes`](https://shopify.dev/docs/api/admin-graphql/latest/objects/RolloutTreatment#field-RolloutTreatment.fields.changes).
@@ -11,6 +12,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCatalog;
 class ShopifyRolloutCatalogDraftChange implements ShopifyRolloutCatalogChange, ShopifyRolloutChange
 {
     protected $catalog;
+    protected $createdAt;
     protected $id;
 
     
@@ -22,6 +24,17 @@ class ShopifyRolloutCatalogDraftChange implements ShopifyRolloutCatalogChange, S
     public function getCatalog(): ?ShopifyCatalog
     {
         return $this->catalog;
+    }
+
+    
+    /**
+     * The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -44,6 +57,9 @@ class ShopifyRolloutCatalogDraftChange implements ShopifyRolloutCatalogChange, S
             $instance = new self();
             if (isset($data['catalog']) && $data['catalog'] !== null) {
                 $instance->catalog = ShopifyCatalogHydrator::fromArray($data['catalog']);
+            }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
             }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
@@ -73,6 +89,9 @@ class ShopifyRolloutCatalogDraftChange implements ShopifyRolloutCatalogChange, S
             $data = [];
             if ($this->catalog !== null) {
                 $data['catalog'] = ShopifyCatalogHydrator::toArray($this->catalog);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

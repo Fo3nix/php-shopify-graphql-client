@@ -52,6 +52,16 @@ class ShopifyPaymentScheduleQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the payment schedule was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Whether the payment schedule is due.
      */
     public function selectDue(): static

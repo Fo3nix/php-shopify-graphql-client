@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyHasStoreCreditAccountsHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyHasStoreCreditAccounts;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyStoreCreditAccountTransactionConnection;
@@ -16,6 +17,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyStoreCreditAccountTransactio
 class ShopifyStoreCreditAccount implements ShopifyNode
 {
     protected $balance;
+    protected $createdAt;
     protected $id;
     protected $owner;
     protected $transactions;
@@ -29,6 +31,17 @@ class ShopifyStoreCreditAccount implements ShopifyNode
     public function getBalance(): ?ShopifyMoneyV2
     {
         return $this->balance;
+    }
+
+    
+    /**
+     * The date and time when the store credit account was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -74,6 +87,9 @@ class ShopifyStoreCreditAccount implements ShopifyNode
             if (isset($data['balance']) && $data['balance'] !== null) {
                 $instance->balance = ShopifyMoneyV2::fromArray($data['balance']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -108,6 +124,9 @@ class ShopifyStoreCreditAccount implements ShopifyNode
             $data = [];
             if ($this->balance !== null) {
                 $data['balance'] = $this->balance->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

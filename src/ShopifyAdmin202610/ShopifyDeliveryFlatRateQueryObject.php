@@ -15,6 +15,16 @@ class ShopifyDeliveryFlatRateQueryObject extends QueryObject
     const OBJECT_NAME = "DeliveryFlatRate";
 
     /**
+     * The date and time when the rate was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally unique ID.
      */
     public function selectId(): static

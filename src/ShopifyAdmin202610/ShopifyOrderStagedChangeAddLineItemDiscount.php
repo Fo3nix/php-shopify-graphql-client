@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyPricingValueHydrator;
 
 /**
@@ -9,9 +10,21 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyPricingValueHydrator;
  */
 class ShopifyOrderStagedChangeAddLineItemDiscount
 {
+    protected $createdAt;
     protected $description;
     protected $id;
     protected $value;
+
+    
+    /**
+     * The date and time when the staged change was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -53,6 +66,9 @@ class ShopifyOrderStagedChangeAddLineItemDiscount
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -85,6 +101,9 @@ class ShopifyOrderStagedChangeAddLineItemDiscount
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->description !== null) {
                 $data['description'] = $this->description;
             }

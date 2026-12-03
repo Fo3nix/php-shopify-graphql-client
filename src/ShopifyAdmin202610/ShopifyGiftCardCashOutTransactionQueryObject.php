@@ -26,6 +26,16 @@ class ShopifyGiftCardCashOutTransactionQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the gift card transaction was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The gift card that the transaction belongs to.
      */
     public function selectGiftCard(?ShopifyGiftCardCashOutTransactionGiftCardArgumentsObject $argsObject = null): ShopifyGiftCardQueryObject

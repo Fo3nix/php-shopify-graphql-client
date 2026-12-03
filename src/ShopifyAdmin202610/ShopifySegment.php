@@ -11,10 +11,22 @@ use Carbon\Carbon;
  */
 class ShopifySegment implements ShopifyNode
 {
+    protected $createdAt;
     protected $creationDate;
     protected $id;
     protected $lastEditDate;
     protected $name;
+
+    
+    /**
+     * The date and time when the segment was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -67,6 +79,9 @@ class ShopifySegment implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['creationDate']) && $data['creationDate'] !== null) {
                 $instance->creationDate = new Carbon($data['creationDate']);
             }
@@ -102,6 +117,9 @@ class ShopifySegment implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->creationDate !== null) {
                 $data['creationDate'] = $this->creationDate->toIso8601String();
             }

@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyFunctionsErrorHistory;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMetafieldDefinitionConnection;
@@ -13,6 +14,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyShopifyFunction;
  */
 class ShopifyDeliveryCustomization implements ShopifyHasMetafieldDefinitions, ShopifyHasMetafields, ShopifyNode
 {
+    protected $createdAt;
     protected $enabled;
     protected $errorHistory;
     protected $functionId;
@@ -22,6 +24,17 @@ class ShopifyDeliveryCustomization implements ShopifyHasMetafieldDefinitions, Sh
     protected $metafields;
     protected $shopifyFunction;
     protected $title;
+
+    
+    /**
+     * The date and time when the delivery customization was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -132,6 +145,9 @@ class ShopifyDeliveryCustomization implements ShopifyHasMetafieldDefinitions, Sh
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['enabled']) && $data['enabled'] !== null) {
                 $instance->enabled = $data['enabled'];
             }
@@ -182,6 +198,9 @@ class ShopifyDeliveryCustomization implements ShopifyHasMetafieldDefinitions, Sh
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->enabled !== null) {
                 $data['enabled'] = $this->enabled;
             }

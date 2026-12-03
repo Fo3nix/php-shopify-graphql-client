@@ -18,7 +18,7 @@ class ShopifyErrorsServerPixelUserErrorCodeEnumObject extends EnumObject
      */
     const ALREADY_EXISTS = "ALREADY_EXISTS";
     /**
-     * PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format.Address format should be pubsub://project:topic.
+     * PubSubProject and PubSubTopic values resulted in an address that is not a valid GCP pub/sub format. Address format should be pubsub://project:topic.
      */
     const PUB_SUB_ERROR = "PUB_SUB_ERROR";
     /**

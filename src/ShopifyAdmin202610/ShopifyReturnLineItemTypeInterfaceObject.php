@@ -12,6 +12,16 @@ class ShopifyReturnLineItemTypeInterfaceObject extends InterfaceObject
     const OBJECT_NAME = "ReturnLineItemType";
 
     /**
+     * The date and time when the return line item was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A note from the customer that describes the item to be returned. Maximum length: 300 characters.
      */
     public function selectCustomerNote(): static

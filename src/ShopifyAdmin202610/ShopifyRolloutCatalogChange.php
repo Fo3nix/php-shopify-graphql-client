@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCatalogHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCatalog;
+use Carbon\Carbon;
 
 /**
  * A rollout treatment change that applies to a catalog. The concrete type identifies the operation applied to the buyers the treatment serves.
@@ -17,6 +18,14 @@ interface ShopifyRolloutCatalogChange extends ShopifyRolloutChange
      * @return ShopifyCatalog
      */
     public function getCatalog(): ?ShopifyCatalog;
+
+    
+    /**
+     * The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

@@ -40,6 +40,16 @@ class ShopifySubscriptionParentLineQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the subscription parent line was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * List of custom attributes associated to the parent line item.
      */
     public function selectCustomAttributes(?ShopifySubscriptionParentLineCustomAttributesArgumentsObject $argsObject = null): ShopifyAttributeQueryObject

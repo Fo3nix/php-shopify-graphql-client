@@ -74,6 +74,16 @@ class ShopifyDraftOrderLineItemQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the draft order line item was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Whether the line item is custom (`true`) or contains a product variant (`false`).
      */
     public function selectCustom(): static

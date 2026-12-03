@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySaleAdditionalFee;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySaleTax;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyBag;
 
@@ -13,6 +14,7 @@ class ShopifyAdditionalFeeSale implements ShopifySale
 {
     protected $actionType;
     protected $additionalFee;
+    protected $createdAt;
     protected $id;
     protected $lineType;
     protected $quantity;
@@ -42,6 +44,17 @@ class ShopifyAdditionalFeeSale implements ShopifySale
     public function getAdditionalFee(): ?ShopifySaleAdditionalFee
     {
         return $this->additionalFee;
+    }
+
+    
+    /**
+     * The date and time when the sale was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -145,6 +158,9 @@ class ShopifyAdditionalFeeSale implements ShopifySale
             if (isset($data['additionalFee']) && $data['additionalFee'] !== null) {
                 $instance->additionalFee = ShopifySaleAdditionalFee::fromArray($data['additionalFee']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -197,6 +213,9 @@ class ShopifyAdditionalFeeSale implements ShopifySale
             }
             if ($this->additionalFee !== null) {
                 $data['additionalFee'] = $this->additionalFee->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

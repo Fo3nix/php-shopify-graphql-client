@@ -7,6 +7,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyAppSubscription;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyAppSubscriptionConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyApp;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyChannel;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyAppCreditConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMetafieldConnection;
@@ -26,6 +27,7 @@ class ShopifyAppInstallation implements ShopifyHasMetafields, ShopifyNode
     protected $allSubscriptions;
     protected $app;
     protected $channel;
+    protected $createdAt;
     protected $credits;
     protected $id;
     protected $launchUrl;
@@ -90,6 +92,17 @@ class ShopifyAppInstallation implements ShopifyHasMetafields, ShopifyNode
     public function getChannel(): ?ShopifyChannel
     {
         return $this->channel;
+    }
+
+    
+    /**
+     * The date and time when the app installation was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -227,6 +240,9 @@ class ShopifyAppInstallation implements ShopifyHasMetafields, ShopifyNode
             if (isset($data['channel']) && $data['channel'] !== null) {
                 $instance->channel = ShopifyChannel::fromArray($data['channel']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['credits']) && $data['credits'] !== null) {
                 $instance->credits = ShopifyAppCreditConnection::fromArray($data['credits']);
             }
@@ -294,6 +310,9 @@ class ShopifyAppInstallation implements ShopifyHasMetafields, ShopifyNode
             }
             if ($this->channel !== null) {
                 $data['channel'] = $this->channel->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->credits !== null) {
                 $data['credits'] = $this->credits->asArray();

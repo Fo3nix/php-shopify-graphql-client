@@ -40,6 +40,16 @@ class ShopifyPointOfSaleDeviceQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the point of sale device was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The Shopify-assigned fiscal register identifier for the device, such as Sweden's manufacturing number (tillverkningsnummer). Only present for devices at locations in countries whose fiscal regulations require registering the device with the tax authority.
      */
     public function selectFiscalDeviceIdentifier(): static

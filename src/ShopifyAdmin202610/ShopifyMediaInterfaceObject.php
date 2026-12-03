@@ -22,6 +22,16 @@ class ShopifyMediaInterfaceObject extends InterfaceObject
     }
 
     /**
+     * The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) when the file was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

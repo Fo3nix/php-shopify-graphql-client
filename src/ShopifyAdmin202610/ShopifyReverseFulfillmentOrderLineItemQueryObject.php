@@ -12,6 +12,16 @@ class ShopifyReverseFulfillmentOrderLineItemQueryObject extends QueryObject
     const OBJECT_NAME = "ReverseFulfillmentOrderLineItem";
 
     /**
+     * The date and time when the reverse fulfillment order line item was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The dispositions of the item.
      */
     public function selectDispositions(?ShopifyReverseFulfillmentOrderLineItemDispositionsArgumentsObject $argsObject = null): ShopifyReverseFulfillmentOrderDispositionQueryObject

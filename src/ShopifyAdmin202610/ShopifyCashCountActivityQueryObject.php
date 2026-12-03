@@ -68,6 +68,16 @@ class ShopifyCashCountActivityQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the ledger entry of the activity was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A note associated with the activity.
      */
     public function selectNote(): static

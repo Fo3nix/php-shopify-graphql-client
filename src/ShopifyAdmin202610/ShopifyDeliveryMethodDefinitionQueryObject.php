@@ -23,6 +23,16 @@ class ShopifyDeliveryMethodDefinitionQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the method definition was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The description of the method definition. Only available on shipping rates that are custom.
      */
     public function selectDescription(): static

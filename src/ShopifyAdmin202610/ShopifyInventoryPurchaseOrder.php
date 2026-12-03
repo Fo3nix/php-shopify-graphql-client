@@ -16,6 +16,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyInventoryTransferConnection;
 class ShopifyInventoryPurchaseOrder implements ShopifyNode
 {
     protected $archivedAt;
+    protected $createdAt;
     protected $currency;
     protected $dateCreated;
     protected $destination;
@@ -36,6 +37,17 @@ class ShopifyInventoryPurchaseOrder implements ShopifyNode
     public function getArchivedAt(): ?Carbon
     {
         return $this->archivedAt;
+    }
+
+    
+    /**
+     * The date and time when the purchase order was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -159,6 +171,9 @@ class ShopifyInventoryPurchaseOrder implements ShopifyNode
             if (isset($data['archivedAt']) && $data['archivedAt'] !== null) {
                 $instance->archivedAt = new Carbon($data['archivedAt']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['currency']) && $data['currency'] !== null) {
                 $instance->currency = $data['currency'];
             }
@@ -214,6 +229,9 @@ class ShopifyInventoryPurchaseOrder implements ShopifyNode
             $data = [];
             if ($this->archivedAt !== null) {
                 $data['archivedAt'] = $this->archivedAt->toIso8601String();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->currency !== null) {
                 $data['currency'] = $this->currency;

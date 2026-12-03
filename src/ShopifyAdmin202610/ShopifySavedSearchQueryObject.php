@@ -14,6 +14,16 @@ class ShopifySavedSearchQueryObject extends QueryObject
     const OBJECT_NAME = "SavedSearch";
 
     /**
+     * The date and time when the saved search was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The filters of a saved search.
      */
     public function selectFilters(?ShopifySavedSearchFiltersArgumentsObject $argsObject = null): ShopifySearchFilterQueryObject

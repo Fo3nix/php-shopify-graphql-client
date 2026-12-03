@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 use GraphQL\SchemaObject\InterfaceObject;
 
 /**
- * A additional cost, charged by the merchant, on an order. Examples include return shipping fees and restocking fees.
+ * An additional cost, charged by the merchant, on an order. Examples include return shipping fees and restocking fees.
  */
 class ShopifyFeeInterfaceObject extends InterfaceObject
 {

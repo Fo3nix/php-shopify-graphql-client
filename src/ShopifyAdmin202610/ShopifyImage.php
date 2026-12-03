@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMetafieldConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyTranslation;
@@ -12,6 +13,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyTranslation;
 class ShopifyImage implements ShopifyHasMetafields, ShopifyHasPublishedTranslations
 {
     protected $altText;
+    protected $createdAt;
     protected $height;
     protected $id;
     protected $metafield;
@@ -33,6 +35,18 @@ class ShopifyImage implements ShopifyHasMetafields, ShopifyHasPublishedTranslati
     public function getAltText(): ?string
     {
         return $this->altText;
+    }
+
+    
+    /**
+     * The date and time when the image was created.
+     * Returns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -182,6 +196,9 @@ class ShopifyImage implements ShopifyHasMetafields, ShopifyHasPublishedTranslati
             if (isset($data['altText']) && $data['altText'] !== null) {
                 $instance->altText = $data['altText'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['height']) && $data['height'] !== null) {
                 $instance->height = $data['height'];
             }
@@ -240,6 +257,9 @@ class ShopifyImage implements ShopifyHasMetafields, ShopifyHasPublishedTranslati
             $data = [];
             if ($this->altText !== null) {
                 $data['altText'] = $this->altText;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->height !== null) {
                 $data['height'] = $this->height;

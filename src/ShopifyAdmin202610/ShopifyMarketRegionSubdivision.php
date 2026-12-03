@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMarketRegionSubdivisionCountry;
+use Carbon\Carbon;
 
 /**
  * A subdivision of a country which comprises a market.
@@ -11,6 +12,7 @@ class ShopifyMarketRegionSubdivision implements ShopifyMarketRegion, ShopifyNode
 {
     protected $code;
     protected $country;
+    protected $createdAt;
     protected $id;
     protected $name;
 
@@ -34,6 +36,17 @@ class ShopifyMarketRegionSubdivision implements ShopifyMarketRegion, ShopifyNode
     public function getCountry(): ?ShopifyMarketRegionSubdivisionCountry
     {
         return $this->country;
+    }
+
+    
+    /**
+     * The date and time when the region was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -71,6 +84,9 @@ class ShopifyMarketRegionSubdivision implements ShopifyMarketRegion, ShopifyNode
             if (isset($data['country']) && $data['country'] !== null) {
                 $instance->country = ShopifyMarketRegionSubdivisionCountry::fromArray($data['country']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -105,6 +121,9 @@ class ShopifyMarketRegionSubdivision implements ShopifyMarketRegion, ShopifyNode
             }
             if ($this->country !== null) {
                 $data['country'] = $this->country->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

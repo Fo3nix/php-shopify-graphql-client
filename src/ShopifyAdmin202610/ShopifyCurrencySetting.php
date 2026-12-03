@@ -9,11 +9,23 @@ use Carbon\Carbon;
  */
 class ShopifyCurrencySetting
 {
+    protected $createdAt;
     protected $currencyCode;
     protected $currencyName;
     protected $enabled;
     protected $manualRate;
     protected $rateUpdatedAt;
+
+    
+    /**
+     * The date and time when the currency setting was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -77,6 +89,9 @@ class ShopifyCurrencySetting
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['currencyCode']) && $data['currencyCode'] !== null) {
                 $instance->currencyCode = $data['currencyCode'];
             }
@@ -115,6 +130,9 @@ class ShopifyCurrencySetting
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->currencyCode !== null) {
                 $data['currencyCode'] = $this->currencyCode;
             }

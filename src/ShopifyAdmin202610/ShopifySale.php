@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySaleTax;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyBag;
 
@@ -17,6 +18,14 @@ interface ShopifySale
      * @return string A ShopifySaleActionTypeEnumObject value
      */
     public function getActionType(): ?string;
+
+    
+    /**
+     * The date and time when the sale was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

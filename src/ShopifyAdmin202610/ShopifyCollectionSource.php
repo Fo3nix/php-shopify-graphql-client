@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyApp;
+use Carbon\Carbon;
 
 /**
  * A source that provides products for a collection.
@@ -16,6 +17,14 @@ interface ShopifyCollectionSource extends ShopifyNode
      * @return ShopifyApp
      */
     public function getApp(): ?ShopifyApp;
+
+    
+    /**
+     * The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

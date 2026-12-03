@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDiscountNode;
 
 /**
@@ -9,8 +10,20 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDiscountNode;
  */
 class ShopifyRolloutDiscountExpireChange implements ShopifyRolloutChange, ShopifyRolloutDiscountChange
 {
+    protected $createdAt;
     protected $discount;
     protected $id;
+
+    
+    /**
+     * The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -41,6 +54,9 @@ class ShopifyRolloutDiscountExpireChange implements ShopifyRolloutChange, Shopif
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['discount']) && $data['discount'] !== null) {
                 $instance->discount = ShopifyDiscountNode::fromArray($data['discount']);
             }
@@ -70,6 +86,9 @@ class ShopifyRolloutDiscountExpireChange implements ShopifyRolloutChange, Shopif
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->discount !== null) {
                 $data['discount'] = $this->discount->asArray();
             }

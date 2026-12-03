@@ -3,7 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 /**
- * An error that occurs during the execution of a order create manual payment mutation.
+ * An error that occurs during the execution of an order create manual payment mutation.
  */
 class ShopifyOrderCreateManualPaymentOrderCreateManualPaymentError implements ShopifyDisplayableError
 {
