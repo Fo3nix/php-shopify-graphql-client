@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMailingAddress;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCustomerEmailAddress;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCustomerPhoneNumber;
@@ -16,6 +17,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafieldConnection;
 class ShopifyCustomerSegmentMember implements ShopifyHasMetafields
 {
     protected $amountSpent;
+    protected $createdAt;
     protected $defaultAddress;
     protected $defaultEmailAddress;
     protected $defaultPhoneNumber;
@@ -39,6 +41,17 @@ class ShopifyCustomerSegmentMember implements ShopifyHasMetafields
     public function getAmountSpent(): ?ShopifyMoneyV2
     {
         return $this->amountSpent;
+    }
+
+    
+    /**
+     * The date and time when the member's customer record was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -76,7 +89,7 @@ class ShopifyCustomerSegmentMember implements ShopifyHasMetafields
 
     
     /**
-     * The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used.
+     * The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used. An app that isn't approved to read the customer's email address or phone number gets the member's ID instead of that fallback.
      *
      * @return string
      */
@@ -197,6 +210,9 @@ class ShopifyCustomerSegmentMember implements ShopifyHasMetafields
             if (isset($data['amountSpent']) && $data['amountSpent'] !== null) {
                 $instance->amountSpent = ShopifyMoneyV2::fromArray($data['amountSpent']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['defaultAddress']) && $data['defaultAddress'] !== null) {
                 $instance->defaultAddress = ShopifyMailingAddress::fromArray($data['defaultAddress']);
             }
@@ -261,6 +277,9 @@ class ShopifyCustomerSegmentMember implements ShopifyHasMetafields
             $data = [];
             if ($this->amountSpent !== null) {
                 $data['amountSpent'] = $this->amountSpent->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->defaultAddress !== null) {
                 $data['defaultAddress'] = $this->defaultAddress->asArray();

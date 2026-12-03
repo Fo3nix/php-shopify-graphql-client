@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift.
+ * Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
  */
 class ShopifyCashTrackingAdjustmentQueryObject extends QueryObject
 {
@@ -23,6 +23,16 @@ class ShopifyCashTrackingAdjustmentQueryObject extends QueryObject
         $this->selectField($object);
 
         return $object;
+    }
+
+    /**
+     * The date and time when the cash tracking adjustment was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
     }
 
     /**

@@ -15,7 +15,7 @@ class ShopifyCashDrawerCreatePayload
 
     
     /**
-     * The created cash drawer.
+     * The created cash drawer. Returns `null` if the location doesn't have a POS Pro subscription, even though the cash drawer is created.
      *
      * @return ShopifyCashDrawer
      */

@@ -15,8 +15,6 @@ class ShopifyShopifyPaymentsPayoutQueryObject extends QueryObject
 
     /**
      * The bank account for the payout.
-     *
-     * @deprecated Use `destinationAccount` instead.
      */
     public function selectBankAccount(?ShopifyShopifyPaymentsPayoutBankAccountArgumentsObject $argsObject = null): ShopifyShopifyPaymentsBankAccountQueryObject
     {
@@ -41,6 +39,16 @@ class ShopifyShopifyPaymentsPayoutQueryObject extends QueryObject
         $this->selectField($object);
 
         return $object;
+    }
+
+    /**
+     * The date and time when the payout was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
     }
 
     /**

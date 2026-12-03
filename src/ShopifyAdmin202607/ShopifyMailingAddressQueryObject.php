@@ -100,6 +100,16 @@ class ShopifyMailingAddressQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the customer address was created. Null for an address that isn't a saved customer address, such as an order's or a shipping label's address, and for a customer address with no recorded creation time.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The first name of the customer.
      */
     public function selectFirstName(): static

@@ -13,6 +13,16 @@ class ShopifyReverseFulfillmentOrderQueryObject extends QueryObject
     const OBJECT_NAME = "ReverseFulfillmentOrder";
 
     /**
+     * The date and time when the reverse fulfillment order was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

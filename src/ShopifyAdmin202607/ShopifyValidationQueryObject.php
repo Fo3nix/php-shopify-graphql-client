@@ -24,6 +24,16 @@ class ShopifyValidationQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the validation was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Whether the validation is enabled on the merchant checkout.
      */
     public function selectEnabled(): static

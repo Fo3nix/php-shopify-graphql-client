@@ -14,14 +14,6 @@ class ShopifyInventoryShipmentUpdateItemQuantitiesUserErrorCodeEnumObject extend
      */
     const LOCATION_NOT_FOUND = "LOCATION_NOT_FOUND";
     /**
-     * The shipment was not found.
-     */
-    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
-    /**
-     * The item was not found.
-     */
-    const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
-    /**
      * The quantity is invalid.
      */
     const INVALID_QUANTITY = "INVALID_QUANTITY";
@@ -30,7 +22,15 @@ class ShopifyInventoryShipmentUpdateItemQuantitiesUserErrorCodeEnumObject extend
      */
     const INVALID_SHIPMENT_STATUS = "INVALID_SHIPMENT_STATUS";
     /**
+     * The item was not found.
+     */
+    const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
+    /**
      * The location selected is not active.
      */
     const LOCATION_NOT_ACTIVE = "LOCATION_NOT_ACTIVE";
+    /**
+     * The shipment was not found.
+     */
+    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
 }

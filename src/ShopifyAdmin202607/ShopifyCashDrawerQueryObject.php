@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * A cash drawer for cash management.
+ * A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription.
  */
 class ShopifyCashDrawerQueryObject extends QueryObject
 {
@@ -26,7 +26,7 @@ class ShopifyCashDrawerQueryObject extends QueryObject
     }
 
     /**
-     * The activities on the cash drawer.
+     * The activities on the cash drawer. Activities from payment sessions at a location without a POS Pro subscription aren't returned.
      */
     public function selectCashActivities(?ShopifyCashDrawerCashActivitiesArgumentsObject $argsObject = null): ShopifyCashActivityConnectionQueryObject
     {
@@ -37,6 +37,16 @@ class ShopifyCashDrawerQueryObject extends QueryObject
         $this->selectField($object);
 
         return $object;
+    }
+
+    /**
+     * The date and time when the cash drawer was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
     }
 
     /**

@@ -26,6 +26,16 @@ class ShopifyCashAdjustmentActivityQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the ledger entry of the activity was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The gift card associated with the activity.
      */
     public function selectGiftCard(?ShopifyCashAdjustmentActivityGiftCardArgumentsObject $argsObject = null): ShopifyGiftCardQueryObject

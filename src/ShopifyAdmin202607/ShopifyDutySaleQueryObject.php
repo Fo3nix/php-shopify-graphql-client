@@ -22,6 +22,16 @@ class ShopifyDutySaleQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the sale was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The duty for the associated sale.
      */
     public function selectDuty(?ShopifyDutySaleDutyArgumentsObject $argsObject = null): ShopifyDutyQueryObject

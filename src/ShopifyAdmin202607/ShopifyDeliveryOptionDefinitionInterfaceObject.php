@@ -12,6 +12,16 @@ class ShopifyDeliveryOptionDefinitionInterfaceObject extends InterfaceObject
     const OBJECT_NAME = "DeliveryOptionDefinition";
 
     /**
+     * The date and time when the shipping option was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The currency used for all money values in this shipping option.
      */
     public function selectCurrency(): static

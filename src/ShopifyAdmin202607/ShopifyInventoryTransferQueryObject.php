@@ -14,6 +14,16 @@ class ShopifyInventoryTransferQueryObject extends QueryObject
     const OBJECT_NAME = "InventoryTransfer";
 
     /**
+     * The date and time when the inventory transfer was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The date and time the inventory transfer was created in UTC format.
      */
     public function selectDateCreated(): static

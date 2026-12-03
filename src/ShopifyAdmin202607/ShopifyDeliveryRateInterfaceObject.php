@@ -14,6 +14,16 @@ class ShopifyDeliveryRateInterfaceObject extends InterfaceObject
     const OBJECT_NAME = "DeliveryRate";
 
     /**
+     * The date and time when the rate was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The price charged for this rate.
      */
     public function selectPrice(?ShopifyDeliveryRatePriceArgumentsObject $argsObject = null): ShopifyMoneyV2QueryObject

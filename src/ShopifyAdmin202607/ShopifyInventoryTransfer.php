@@ -19,6 +19,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyInventoryShipmentConnection;
  */
 class ShopifyInventoryTransfer implements ShopifyCommentEventSubject, ShopifyHasEvents, ShopifyHasMetafieldDefinitions, ShopifyHasMetafields, ShopifyNode
 {
+    protected $createdAt;
     protected $dateCreated;
     protected $destination;
     protected $events;
@@ -38,6 +39,17 @@ class ShopifyInventoryTransfer implements ShopifyCommentEventSubject, ShopifyHas
     protected $status;
     protected $tags;
     protected $totalQuantity;
+
+    
+    /**
+     * The date and time when the inventory transfer was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -258,6 +270,9 @@ class ShopifyInventoryTransfer implements ShopifyCommentEventSubject, ShopifyHas
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['dateCreated']) && $data['dateCreated'] !== null) {
                 $instance->dateCreated = new Carbon($data['dateCreated']);
             }
@@ -338,6 +353,9 @@ class ShopifyInventoryTransfer implements ShopifyCommentEventSubject, ShopifyHas
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->dateCreated !== null) {
                 $data['dateCreated'] = $this->dateCreated->toIso8601String();
             }

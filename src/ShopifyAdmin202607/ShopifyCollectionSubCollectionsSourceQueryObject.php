@@ -43,6 +43,16 @@ class ShopifyCollectionSubCollectionsSourceQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * An optional description of the source.
      */
     public function selectDescription(): static

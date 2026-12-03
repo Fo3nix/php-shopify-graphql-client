@@ -12,6 +12,16 @@ class ShopifyOrderStagedChangeAddLineItemDiscountQueryObject extends QueryObject
     const OBJECT_NAME = "OrderStagedChangeAddLineItemDiscount";
 
     /**
+     * The date and time when the staged change was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The description of the discount.
      */
     public function selectDescription(): static

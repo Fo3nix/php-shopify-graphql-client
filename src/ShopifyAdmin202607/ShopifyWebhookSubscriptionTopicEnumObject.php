@@ -42,7 +42,7 @@ class ShopifyWebhookSubscriptionTopicEnumObject extends EnumObject
      */
     const CHANNELS_DELETE = "CHANNELS_DELETE";
     /**
-     * The webhook topic for `checkouts/create` events. Occurs whenever a checkout is created. Requires the `read_orders` scope.
+     * The webhook topic for `checkouts/create` events. Occurs whenever a checkout is created. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, `abandoned_checkout_url` is left out of the payload for apps without access to all four protected customer fields (name, email, phone, and address). The rest of the payload is unchanged. Requires the `read_orders` scope.
      */
     const CHECKOUTS_CREATE = "CHECKOUTS_CREATE";
     /**
@@ -50,7 +50,7 @@ class ShopifyWebhookSubscriptionTopicEnumObject extends EnumObject
      */
     const CHECKOUTS_DELETE = "CHECKOUTS_DELETE";
     /**
-     * The webhook topic for `checkouts/update` events. Occurs whenever a checkout is updated. Requires the `read_orders` scope.
+     * The webhook topic for `checkouts/update` events. Occurs whenever a checkout is updated. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, `abandoned_checkout_url` is left out of the payload for apps without access to all four protected customer fields (name, email, phone, and address). The rest of the payload is unchanged. Requires the `read_orders` scope.
      */
     const CHECKOUTS_UPDATE = "CHECKOUTS_UPDATE";
     /**

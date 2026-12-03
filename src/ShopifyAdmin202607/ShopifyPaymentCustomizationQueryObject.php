@@ -12,6 +12,16 @@ class ShopifyPaymentCustomizationQueryObject extends QueryObject
     const OBJECT_NAME = "PaymentCustomization";
 
     /**
+     * The date and time when the payment customization was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The enabled status of the payment customization.
      */
     public function selectEnabled(): static

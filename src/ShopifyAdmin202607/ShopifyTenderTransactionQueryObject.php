@@ -28,6 +28,16 @@ class ShopifyTenderTransactionQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the tender transaction was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

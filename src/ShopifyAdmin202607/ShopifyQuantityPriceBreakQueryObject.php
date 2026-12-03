@@ -13,6 +13,16 @@ class ShopifyQuantityPriceBreakQueryObject extends QueryObject
     const OBJECT_NAME = "QuantityPriceBreak";
 
     /**
+     * The date and time when the quantity price break was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

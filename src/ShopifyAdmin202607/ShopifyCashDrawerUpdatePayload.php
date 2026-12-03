@@ -15,7 +15,7 @@ class ShopifyCashDrawerUpdatePayload
 
     
     /**
-     * The updated cash drawer.
+     * The updated cash drawer. Returns `null` if the cash drawer's location doesn't have a POS Pro subscription, even though the update is saved.
      *
      * @return ShopifyCashDrawer
      */

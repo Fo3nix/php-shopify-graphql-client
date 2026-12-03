@@ -12,6 +12,16 @@ class ShopifyCompanyContactRoleQueryObject extends QueryObject
     const OBJECT_NAME = "CompanyContactRole";
 
     /**
+     * The date and time when the company contact role was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

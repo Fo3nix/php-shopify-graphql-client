@@ -30,6 +30,16 @@ class ShopifySubscriptionLineQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the subscription line was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The price per unit for the subscription line in the contract's currency.
      */
     public function selectCurrentPrice(?ShopifySubscriptionLineCurrentPriceArgumentsObject $argsObject = null): ShopifyMoneyV2QueryObject

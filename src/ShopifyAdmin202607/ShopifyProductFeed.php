@@ -2,6 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
+
 /**
  * A product feed.
  */
@@ -9,6 +11,7 @@ class ShopifyProductFeed implements ShopifyNode
 {
     protected $channelId;
     protected $country;
+    protected $createdAt;
     protected $id;
     protected $language;
     protected $status;
@@ -33,6 +36,17 @@ class ShopifyProductFeed implements ShopifyNode
     public function getCountry(): ?string
     {
         return $this->country;
+    }
+
+    
+    /**
+     * The date and time when the product feed was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -81,6 +95,9 @@ class ShopifyProductFeed implements ShopifyNode
             if (isset($data['country']) && $data['country'] !== null) {
                 $instance->country = $data['country'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -118,6 +135,9 @@ class ShopifyProductFeed implements ShopifyNode
             }
             if ($this->country !== null) {
                 $data['country'] = $this->country;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

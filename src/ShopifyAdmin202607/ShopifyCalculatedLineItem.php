@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCalculatedDiscountAllocation;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyAttribute;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyDiscountAllocation;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyBag;
@@ -16,6 +17,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyProductVariant;
 class ShopifyCalculatedLineItem
 {
     protected $calculatedDiscountAllocations;
+    protected $createdAt;
     protected $customAttributes;
     protected $discountAllocations;
     protected $discountedUnitPriceSet;
@@ -45,6 +47,17 @@ class ShopifyCalculatedLineItem
     public function getCalculatedDiscountAllocations(): ?array
     {
         return $this->calculatedDiscountAllocations;
+    }
+
+    
+    /**
+     * The date and time when the line item was created. For a line item that the edit adds, the date and time when the edit staged it.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -267,6 +280,9 @@ class ShopifyCalculatedLineItem
             if (isset($data['calculatedDiscountAllocations']) && $data['calculatedDiscountAllocations'] !== null) {
                 $instance->calculatedDiscountAllocations = array_map(function($item) { return ShopifyCalculatedDiscountAllocation::fromArray($item); }, $data['calculatedDiscountAllocations']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['customAttributes']) && $data['customAttributes'] !== null) {
                 $instance->customAttributes = array_map(function($item) { return ShopifyAttribute::fromArray($item); }, $data['customAttributes']);
             }
@@ -349,6 +365,9 @@ class ShopifyCalculatedLineItem
             $data = [];
             if ($this->calculatedDiscountAllocations !== null) {
                 $data['calculatedDiscountAllocations'] = array_map(function($item) { return $item->asArray(); }, $this->calculatedDiscountAllocations);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->customAttributes !== null) {
                 $data['customAttributes'] = array_map(function($item) { return $item->asArray(); }, $this->customAttributes);

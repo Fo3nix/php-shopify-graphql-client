@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
 
 /**
@@ -11,6 +12,14 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
  */
 interface ShopifyDeliveryRate
 {
+    
+    /**
+     * The date and time when the rate was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * The price charged for this rate.
