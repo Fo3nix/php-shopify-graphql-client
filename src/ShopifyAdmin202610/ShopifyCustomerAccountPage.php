@@ -2,11 +2,21 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
+
 /**
  * A customer account page.
  */
 interface ShopifyCustomerAccountPage extends ShopifyNavigable, ShopifyNode
 {
+    
+    /**
+     * The date and time when the customer account page was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID.

@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCollectionConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyLocationConnection;
@@ -16,6 +17,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryWeightBasedRateGroup
  */
 class ShopifyDeliveryWeightBasedOptionDefinition implements ShopifyDeliveryOptionDefinition
 {
+    protected $createdAt;
     protected $currency;
     protected $description;
     protected $freeDeliveryMinimumValue;
@@ -25,6 +27,17 @@ class ShopifyDeliveryWeightBasedOptionDefinition implements ShopifyDeliveryOptio
     protected $isActive;
     protected $name;
     protected $rateGroups;
+
+    
+    /**
+     * The date and time when the shipping option was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -132,6 +145,9 @@ class ShopifyDeliveryWeightBasedOptionDefinition implements ShopifyDeliveryOptio
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['currency']) && $data['currency'] !== null) {
                 $instance->currency = $data['currency'];
             }
@@ -182,6 +198,9 @@ class ShopifyDeliveryWeightBasedOptionDefinition implements ShopifyDeliveryOptio
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->currency !== null) {
                 $data['currency'] = $this->currency;
             }

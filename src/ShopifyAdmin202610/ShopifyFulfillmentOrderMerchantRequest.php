@@ -2,8 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
-use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyFulfillmentOrder;
 use Carbon\Carbon;
+use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyFulfillmentOrder;
 
 /**
  * A request made by the merchant or an order management app to a fulfillment service
@@ -11,6 +11,7 @@ use Carbon\Carbon;
  */
 class ShopifyFulfillmentOrderMerchantRequest implements ShopifyNode
 {
+    protected $createdAt;
     protected $fulfillmentOrder;
     protected $id;
     protected $kind;
@@ -18,6 +19,17 @@ class ShopifyFulfillmentOrderMerchantRequest implements ShopifyNode
     protected $requestOptions;
     protected $responseData;
     protected $sentAt;
+
+    
+    /**
+     * The date and time when the merchant request was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -106,6 +118,9 @@ class ShopifyFulfillmentOrderMerchantRequest implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['fulfillmentOrder']) && $data['fulfillmentOrder'] !== null) {
                 $instance->fulfillmentOrder = ShopifyFulfillmentOrder::fromArray($data['fulfillmentOrder']);
             }
@@ -150,6 +165,9 @@ class ShopifyFulfillmentOrderMerchantRequest implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->fulfillmentOrder !== null) {
                 $data['fulfillmentOrder'] = $this->fulfillmentOrder->asArray();
             }

@@ -14,6 +14,16 @@ class ShopifySegmentQueryObject extends QueryObject
     const OBJECT_NAME = "Segment";
 
     /**
+     * The date and time when the segment was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The date and time when the segment was added to the store.
      */
     public function selectCreationDate(): static

@@ -2,16 +2,17 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyReturnPoliciesEditRules;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMarket;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyReturnPoliciesReturnRules;
-use Carbon\Carbon;
 
 /**
  * A return policy profile.
  */
 class ShopifyReturnPolicyProfile implements ShopifyNode
 {
+    protected $createdAt;
     protected $default;
     protected $editRules;
     protected $id;
@@ -19,6 +20,17 @@ class ShopifyReturnPolicyProfile implements ShopifyNode
     protected $name;
     protected $returnRules;
     protected $updatedAt;
+
+    
+    /**
+     * The date and time when the return policy profile was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -104,6 +116,9 @@ class ShopifyReturnPolicyProfile implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['default']) && $data['default'] !== null) {
                 $instance->default = $data['default'];
             }
@@ -148,6 +163,9 @@ class ShopifyReturnPolicyProfile implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->default !== null) {
                 $data['default'] = $this->default;
             }

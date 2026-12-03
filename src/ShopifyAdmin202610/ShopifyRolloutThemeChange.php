@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyOnlineStoreTheme;
 
 /**
@@ -9,6 +10,14 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyOnlineStoreTheme;
  */
 interface ShopifyRolloutThemeChange extends ShopifyRolloutChange
 {
+    
+    /**
+     * The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * A globally unique ID for this change, not the resource it affects.

@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
 
 /**
@@ -9,8 +10,20 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
  */
 class ShopifyDeliveryRateDefinition implements ShopifyNode
 {
+    protected $createdAt;
     protected $id;
     protected $price;
+
+    
+    /**
+     * The date and time when the rate definition was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -41,6 +54,9 @@ class ShopifyDeliveryRateDefinition implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -70,6 +86,9 @@ class ShopifyDeliveryRateDefinition implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->id !== null) {
                 $data['id'] = $this->id;
             }

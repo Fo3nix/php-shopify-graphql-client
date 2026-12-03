@@ -12,6 +12,16 @@ class ShopifyMarketRegionInterfaceObject extends InterfaceObject
     const OBJECT_NAME = "MarketRegion";
 
     /**
+     * The date and time when the region was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

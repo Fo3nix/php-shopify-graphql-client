@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCompanyLocation;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyStaffMember;
 
 /**
@@ -11,6 +12,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyStaffMember;
 class ShopifyCompanyLocationStaffMemberAssignment implements ShopifyNode
 {
     protected $companyLocation;
+    protected $createdAt;
     protected $id;
     protected $staffMember;
 
@@ -23,6 +25,17 @@ class ShopifyCompanyLocationStaffMemberAssignment implements ShopifyNode
     public function getCompanyLocation(): ?ShopifyCompanyLocation
     {
         return $this->companyLocation;
+    }
+
+    
+    /**
+     * The date and time when the staff member assignment was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -57,6 +70,9 @@ class ShopifyCompanyLocationStaffMemberAssignment implements ShopifyNode
             if (isset($data['companyLocation']) && $data['companyLocation'] !== null) {
                 $instance->companyLocation = ShopifyCompanyLocation::fromArray($data['companyLocation']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -88,6 +104,9 @@ class ShopifyCompanyLocationStaffMemberAssignment implements ShopifyNode
             $data = [];
             if ($this->companyLocation !== null) {
                 $data['companyLocation'] = $this->companyLocation->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

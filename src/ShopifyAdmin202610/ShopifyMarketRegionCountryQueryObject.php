@@ -22,6 +22,16 @@ class ShopifyMarketRegionCountryQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the region was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The currency which this country uses given its market settings.
      */
     public function selectCurrency(?ShopifyMarketRegionCountryCurrencyArgumentsObject $argsObject = null): ShopifyCurrencySettingQueryObject

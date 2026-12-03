@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryRateGroupConditions;
+use Carbon\Carbon;
 
 /**
  * A delivery rate group within an option definition.
@@ -16,6 +17,14 @@ interface ShopifyDeliveryOptionDefinitionRateGroup
      * @return ShopifyDeliveryRateGroupConditions
      */
     public function getConditions(): ?ShopifyDeliveryRateGroupConditions;
+
+    
+    /**
+     * The date and time when the rate group was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

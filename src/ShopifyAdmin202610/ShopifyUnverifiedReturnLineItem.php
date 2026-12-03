@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyReturnReasonDefinition;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
 
@@ -10,6 +11,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
  */
 class ShopifyUnverifiedReturnLineItem implements ShopifyNode, ShopifyReturnLineItemType
 {
+    protected $createdAt;
     protected $customerNote;
     protected $id;
     protected $processableQuantity;
@@ -22,6 +24,17 @@ class ShopifyUnverifiedReturnLineItem implements ShopifyNode, ShopifyReturnLineI
     protected $returnReasonNote;
     protected $unitPrice;
     protected $unprocessedQuantity;
+
+    
+    /**
+     * The date and time when the return line item was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -162,6 +175,9 @@ class ShopifyUnverifiedReturnLineItem implements ShopifyNode, ShopifyReturnLineI
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['customerNote']) && $data['customerNote'] !== null) {
                 $instance->customerNote = $data['customerNote'];
             }
@@ -221,6 +237,9 @@ class ShopifyUnverifiedReturnLineItem implements ShopifyNode, ShopifyReturnLineI
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->customerNote !== null) {
                 $data['customerNote'] = $this->customerNote;
             }

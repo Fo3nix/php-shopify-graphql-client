@@ -2,16 +2,30 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
+
 /**
  * A native page for the customer account navigation menu.
  */
 class ShopifyCustomerAccountNativePage implements ShopifyCustomerAccountPage, ShopifyNavigable, ShopifyNode
 {
+    protected $createdAt;
     protected $defaultCursor;
     protected $handle;
     protected $id;
     protected $pageType;
     protected $title;
+
+    
+    /**
+     * The date and time when the customer account page was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -75,6 +89,9 @@ class ShopifyCustomerAccountNativePage implements ShopifyCustomerAccountPage, Sh
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['defaultCursor']) && $data['defaultCursor'] !== null) {
                 $instance->defaultCursor = $data['defaultCursor'];
             }
@@ -113,6 +130,9 @@ class ShopifyCustomerAccountNativePage implements ShopifyCustomerAccountPage, Sh
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->defaultCursor !== null) {
                 $data['defaultCursor'] = $this->defaultCursor;
             }

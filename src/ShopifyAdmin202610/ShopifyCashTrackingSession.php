@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyLocation;
 
 /**
- * Tracks the balance in a cash drawer for a point of sale device over the course of a shift.
+ * Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
  */
 class ShopifyCashTrackingSession implements ShopifyNode
 {
@@ -21,6 +21,7 @@ class ShopifyCashTrackingSession implements ShopifyNode
     protected $closingNote;
     protected $closingStaffMember;
     protected $closingTime;
+    protected $createdAt;
     protected $expectedBalance;
     protected $expectedClosingBalance;
     protected $expectedOpeningBalance;
@@ -112,6 +113,17 @@ class ShopifyCashTrackingSession implements ShopifyNode
     public function getClosingTime(): ?Carbon
     {
         return $this->closingTime;
+    }
+
+    
+    /**
+     * The date and time when the cash tracking session was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -307,6 +319,9 @@ class ShopifyCashTrackingSession implements ShopifyNode
             if (isset($data['closingTime']) && $data['closingTime'] !== null) {
                 $instance->closingTime = new Carbon($data['closingTime']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['expectedBalance']) && $data['expectedBalance'] !== null) {
                 $instance->expectedBalance = ShopifyMoneyV2::fromArray($data['expectedBalance']);
             }
@@ -395,6 +410,9 @@ class ShopifyCashTrackingSession implements ShopifyNode
             }
             if ($this->closingTime !== null) {
                 $data['closingTime'] = $this->closingTime->toIso8601String();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->expectedBalance !== null) {
                 $data['expectedBalance'] = $this->expectedBalance->asArray();

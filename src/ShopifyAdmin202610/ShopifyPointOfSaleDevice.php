@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyPointOfSaleDevicePaymentSession;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCashDrawer;
+use Carbon\Carbon;
 
 /**
  * Represents a mobile device that Shopify Point of Sale has been installed on.
@@ -12,6 +13,7 @@ class ShopifyPointOfSaleDevice implements ShopifyNode
 {
     protected $activePaymentSession;
     protected $cashDrawer;
+    protected $createdAt;
     protected $fiscalDeviceIdentifier;
     protected $id;
 
@@ -35,6 +37,17 @@ class ShopifyPointOfSaleDevice implements ShopifyNode
     public function getCashDrawer(): ?ShopifyCashDrawer
     {
         return $this->cashDrawer;
+    }
+
+    
+    /**
+     * The date and time when the point of sale device was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -72,6 +85,9 @@ class ShopifyPointOfSaleDevice implements ShopifyNode
             if (isset($data['cashDrawer']) && $data['cashDrawer'] !== null) {
                 $instance->cashDrawer = ShopifyCashDrawer::fromArray($data['cashDrawer']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['fiscalDeviceIdentifier']) && $data['fiscalDeviceIdentifier'] !== null) {
                 $instance->fiscalDeviceIdentifier = $data['fiscalDeviceIdentifier'];
             }
@@ -106,6 +122,9 @@ class ShopifyPointOfSaleDevice implements ShopifyNode
             }
             if ($this->cashDrawer !== null) {
                 $data['cashDrawer'] = $this->cashDrawer->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->fiscalDeviceIdentifier !== null) {
                 $data['fiscalDeviceIdentifier'] = $this->fiscalDeviceIdentifier;

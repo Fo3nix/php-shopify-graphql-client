@@ -12,6 +12,16 @@ class ShopifySubscriptionAppliedCodeDiscountQueryObject extends QueryObject
     const OBJECT_NAME = "SubscriptionAppliedCodeDiscount";
 
     /**
+     * The date and time when the code discount was applied to the subscription.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The unique ID.
      */
     public function selectId(): static

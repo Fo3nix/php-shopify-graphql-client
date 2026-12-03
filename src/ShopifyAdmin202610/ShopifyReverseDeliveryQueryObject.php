@@ -15,6 +15,16 @@ class ShopifyReverseDeliveryQueryObject extends QueryObject
     const OBJECT_NAME = "ReverseDelivery";
 
     /**
+     * The date and time when the reverse delivery was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The deliverable associated with the reverse delivery.
      */
     public function selectDeliverable(?ShopifyReverseDeliveryDeliverableArgumentsObject $argsObject = null): ShopifyReverseDeliveryDeliverableUnionObject

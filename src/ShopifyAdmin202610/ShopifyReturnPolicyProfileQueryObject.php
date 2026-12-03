@@ -12,6 +12,16 @@ class ShopifyReturnPolicyProfileQueryObject extends QueryObject
     const OBJECT_NAME = "ReturnPolicyProfile";
 
     /**
+     * The date and time when the return policy profile was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Whether this return policy profile is the default profile for the shop.
      */
     public function selectDefault(): static

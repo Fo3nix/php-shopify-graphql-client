@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyApp;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySubscriptionLine;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyAttribute;
 
 /**
@@ -13,6 +14,7 @@ class ShopifySubscriptionParentLine
 {
     protected $bundledBy;
     protected $components;
+    protected $createdAt;
     protected $customAttributes;
     protected $id;
     protected $presentmentTitle;
@@ -42,6 +44,17 @@ class ShopifySubscriptionParentLine
     public function getComponents(): ?array
     {
         return $this->components;
+    }
+
+    
+    /**
+     * The date and time when the subscription parent line was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -145,6 +158,9 @@ class ShopifySubscriptionParentLine
             if (isset($data['components']) && $data['components'] !== null) {
                 $instance->components = array_map(function($item) { return ShopifySubscriptionLine::fromArray($item); }, $data['components']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['customAttributes']) && $data['customAttributes'] !== null) {
                 $instance->customAttributes = array_map(function($item) { return ShopifyAttribute::fromArray($item); }, $data['customAttributes']);
             }
@@ -197,6 +213,9 @@ class ShopifySubscriptionParentLine
             }
             if ($this->components !== null) {
                 $data['components'] = array_map(function($item) { return $item->asArray(); }, $this->components);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->customAttributes !== null) {
                 $data['customAttributes'] = array_map(function($item) { return $item->asArray(); }, $this->customAttributes);

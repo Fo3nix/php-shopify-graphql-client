@@ -2,6 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
+
 /**
  * An attribution definition that an app can use to label orders it routes to a shop.
  * Definitions can be supplied declaratively via the `order_attribution_config` extension or created
@@ -10,10 +12,22 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
  */
 class ShopifyOrderAttributionDefinition implements ShopifyNode
 {
+    protected $createdAt;
     protected $displayName;
     protected $handle;
     protected $icon;
     protected $id;
+
+    
+    /**
+     * The date and time when the order attribution definition was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -66,6 +80,9 @@ class ShopifyOrderAttributionDefinition implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['displayName']) && $data['displayName'] !== null) {
                 $instance->displayName = $data['displayName'];
             }
@@ -101,6 +118,9 @@ class ShopifyOrderAttributionDefinition implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->displayName !== null) {
                 $data['displayName'] = $this->displayName;
             }

@@ -2,10 +2,10 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCustomer;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCustomerPaymentInstrumentHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyPaymentMandateResourceConnection;
-use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySubscriptionContractConnection;
 
 /**
@@ -15,6 +15,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySubscriptionContractConnecti
  */
 class ShopifyCustomerPaymentMethod implements ShopifyNode
 {
+    protected $createdAt;
     protected $customer;
     protected $id;
     protected $instrument;
@@ -22,6 +23,17 @@ class ShopifyCustomerPaymentMethod implements ShopifyNode
     protected $revokedAt;
     protected $revokedReason;
     protected $subscriptionContracts;
+
+    
+    /**
+     * The date and time when the customer payment method was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -107,6 +119,9 @@ class ShopifyCustomerPaymentMethod implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['customer']) && $data['customer'] !== null) {
                 $instance->customer = ShopifyCustomer::fromArray($data['customer']);
             }
@@ -151,6 +166,9 @@ class ShopifyCustomerPaymentMethod implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->customer !== null) {
                 $data['customer'] = $this->customer->asArray();
             }

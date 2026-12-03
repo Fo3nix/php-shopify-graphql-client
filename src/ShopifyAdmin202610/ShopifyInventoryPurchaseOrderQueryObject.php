@@ -24,6 +24,16 @@ class ShopifyInventoryPurchaseOrderQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the purchase order was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The currency for the purchase order's cost values.
      * The shop's currency will be used if one isn't provided during creation.
      */

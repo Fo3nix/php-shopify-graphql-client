@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyLineItem;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifySaleTax;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyBag;
@@ -12,6 +13,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyBag;
 class ShopifyTipSale implements ShopifySale
 {
     protected $actionType;
+    protected $createdAt;
     protected $id;
     protected $lineItem;
     protected $lineType;
@@ -31,6 +33,17 @@ class ShopifyTipSale implements ShopifySale
     public function getActionType(): ?string
     {
         return $this->actionType;
+    }
+
+    
+    /**
+     * The date and time when the sale was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -142,6 +155,9 @@ class ShopifyTipSale implements ShopifySale
             if (isset($data['actionType']) && $data['actionType'] !== null) {
                 $instance->actionType = $data['actionType'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -194,6 +210,9 @@ class ShopifyTipSale implements ShopifySale
             $data = [];
             if ($this->actionType !== null) {
                 $data['actionType'] = $this->actionType;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

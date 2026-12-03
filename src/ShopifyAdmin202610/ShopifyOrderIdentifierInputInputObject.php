@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 use GraphQL\SchemaObject\InputObject;
 
 /**
- * The input fields for identifying a order.
+ * The input fields for identifying an order.
  */
 class ShopifyOrderIdentifierInputInputObject extends InputObject
 {

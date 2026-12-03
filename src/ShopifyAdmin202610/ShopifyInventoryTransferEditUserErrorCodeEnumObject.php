@@ -10,21 +10,13 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyInventoryTransferEditUserErrorCodeEnumObject extends EnumObject
 {
     /**
-     * Unexpected internal error happened.
+     * One or more metafields are not valid.
      */
-    const INTERNAL_ERROR = "INTERNAL_ERROR";
+    const INVALID_METAFIELDS = "INVALID_METAFIELDS";
     /**
-     * The transfer was not found.
+     * One or more tags are not valid.
      */
-    const TRANSFER_NOT_FOUND = "TRANSFER_NOT_FOUND";
-    /**
-     * The location of a transfer cannot be updated. Only Draft Transfers can mutate their locations.
-     */
-    const TRANSFER_LOCATION_IMMUTABLE = "TRANSFER_LOCATION_IMMUTABLE";
-    /**
-     * The origin location cannot be the same as the destination location.
-     */
-    const TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION = "TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION";
+    const INVALID_TAG = "INVALID_TAG";
     /**
      * The location selected is not active.
      */
@@ -34,19 +26,27 @@ class ShopifyInventoryTransferEditUserErrorCodeEnumObject extends EnumObject
      */
     const LOCATION_NOT_FOUND = "LOCATION_NOT_FOUND";
     /**
-     * The item is not stocked at the intended location.
-     */
-    const INVENTORY_STATE_NOT_ACTIVE = "INVENTORY_STATE_NOT_ACTIVE";
-    /**
      * The tag exceeds the maximum length.
      */
     const TAG_EXCEEDS_MAX_LENGTH = "TAG_EXCEEDS_MAX_LENGTH";
     /**
-     * One or more tags are not valid.
+     * The location of a transfer cannot be updated. Only Draft Transfers can mutate their locations.
      */
-    const INVALID_TAG = "INVALID_TAG";
+    const TRANSFER_LOCATION_IMMUTABLE = "TRANSFER_LOCATION_IMMUTABLE";
     /**
-     * One or more metafields are not valid.
+     * The transfer was not found.
      */
-    const INVALID_METAFIELDS = "INVALID_METAFIELDS";
+    const TRANSFER_NOT_FOUND = "TRANSFER_NOT_FOUND";
+    /**
+     * The origin location cannot be the same as the destination location.
+     */
+    const TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION = "TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION";
+    /**
+     * Unexpected internal error happened.
+     */
+    const INTERNAL_ERROR = "INTERNAL_ERROR";
+    /**
+     * The item is not stocked at the intended location.
+     */
+    const INVENTORY_STATE_NOT_ACTIVE = "INVENTORY_STATE_NOT_ACTIVE";
 }

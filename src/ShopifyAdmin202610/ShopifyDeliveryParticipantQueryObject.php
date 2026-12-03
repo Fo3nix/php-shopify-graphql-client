@@ -37,6 +37,16 @@ class ShopifyDeliveryParticipantQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the participant was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The merchant-defined fixed fee for this participant.
      */
     public function selectFixedFee(?ShopifyDeliveryParticipantFixedFeeArgumentsObject $argsObject = null): ShopifyMoneyV2QueryObject

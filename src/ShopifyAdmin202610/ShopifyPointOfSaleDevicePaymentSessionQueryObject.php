@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * Tracks the payment activity for a point of sale device.
+ * Tracks the payment activity for a point of sale device. Data is returned only if the session's location has a POS Pro subscription.
  */
 class ShopifyPointOfSaleDevicePaymentSessionQueryObject extends QueryObject
 {
@@ -54,7 +54,7 @@ class ShopifyPointOfSaleDevicePaymentSessionQueryObject extends QueryObject
     }
 
     /**
-     * The cash drawer associated with the point of sale device payment session. The session's sales and cash tracking activity will affect the cash drawer's balance.
+     * The cash drawer associated with the point of sale device payment session. The session's sales and cash tracking activity will affect the cash drawer's balance. Returns an access denied error if the cash drawer's location doesn't have a POS Pro subscription.
      */
     public function selectCashDrawer(?ShopifyPointOfSaleDevicePaymentSessionCashDrawerArgumentsObject $argsObject = null): ShopifyCashDrawerQueryObject
     {
@@ -125,6 +125,16 @@ class ShopifyPointOfSaleDevicePaymentSessionQueryObject extends QueryObject
     public function selectClosingTime(): static
     {
         $this->selectField("closingTime");
+
+        return $this;
+    }
+
+    /**
+     * The date and time when the point of sale device payment session was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
 
         return $this;
     }

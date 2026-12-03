@@ -377,7 +377,9 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * Returns a list of activated carrier services and associated shop locations that support them.
+     * Returns the carrier services that are active at checkout, with the shop locations that support each one. The list includes carriers that Shopify provides, carrier accounts that the merchant connected, and carrier services that apps registered.
+     *
+     * To list app carrier services, including inactive ones, use the [`carrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/carrierServices) query.
      */
     public function selectAvailableCarrierServices(?ShopifyRootAvailableCarrierServicesArgumentsObject $argsObject = null): ShopifyDeliveryCarrierServiceAndLocationsQueryObject
     {
@@ -531,7 +533,9 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * A paginated list of carrier services configured for the shop. Carrier services provide real-time shipping rates from external providers like FedEx, UPS, or custom shipping solutions. Use the `query` parameter to filter results by attributes such as active status.
+     * A paginated list of the carrier services that apps registered on the shop with the [`carrierServiceCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/carrierServiceCreate) mutation, whether they're active or not. Use the `query` argument to filter results by attributes such as active status.
+     *
+     * To get the carrier services that are active at checkout and the locations that support each one, use the [`availableCarrierServices`](https://shopify.dev/docs/api/admin-graphql/latest/queries/availableCarrierServices) query. That query also includes carriers that Shopify provides and carrier accounts that the merchant connected.
      */
     public function selectCarrierServices(?ShopifyRootCarrierServicesArgumentsObject $argsObject = null): ShopifyDeliveryCarrierServiceConnectionQueryObject
     {
@@ -565,7 +569,7 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * Returns a `CashDrawer` resource by ID.
+     * Returns a `CashDrawer` resource by ID. Returns `null` if the cash drawer's location doesn't have a POS Pro subscription.
      */
     public function selectCashDrawer(ShopifyRootCashDrawerArgumentsObject $argsObject): ShopifyCashDrawerQueryObject
     {
@@ -577,7 +581,7 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * A list of cash drawers in the shop.
+     * A list of cash drawers in the shop. Cash drawers are returned only for locations with a POS Pro subscription.
      */
     public function selectCashDrawers(?ShopifyRootCashDrawersArgumentsObject $argsObject = null): ShopifyCashDrawerConnectionQueryObject
     {
@@ -629,7 +633,7 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * Returns a `CashTrackingSession` resource by ID.
+     * Returns a `CashTrackingSession` resource by ID. Returns `null` if the session's location doesn't have a POS Pro subscription.
      */
     public function selectCashTrackingSession(ShopifyRootCashTrackingSessionArgumentsObject $argsObject): ShopifyCashTrackingSessionQueryObject
     {
@@ -757,7 +761,7 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system.
+     * The list of [`Channel`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Channel) objects on the shop. When the calling application supports multi-channel, only channels established by the calling application are returned, unless the application has the `read_all_channels` access scope. With that scope, channels that other applications established are returned too. Each channel represents an authenticated connection to an external selling platform such as a marketplace, social media platform, online store, or point-of-sale system.
      */
     public function selectChannels(?ShopifyRootChannelsArgumentsObject $argsObject = null): ShopifyChannelConnectionQueryObject
     {
@@ -1169,7 +1173,9 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * Returns a `CompanyContactRole` resource by ID.
+     * Returns a `CompanyContactRole` resource by ID. Each company has its own set of roles, so the ID for a role such as
+     * "Ordering only" is different in each company. To get the IDs and names of a company's roles, query the company's
+     * [`contactRoles`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Company#field-Company.fields.contactRoles) field.
      */
     public function selectCompanyContactRole(ShopifyRootCompanyContactRoleArgumentsObject $argsObject): ShopifyCompanyContactRoleQueryObject
     {
@@ -2969,7 +2975,7 @@ class ShopifyRootQueryObject extends QueryObject
     }
 
     /**
-     * Lookup a point of sale device payment session by ID.
+     * Lookup a point of sale device payment session by ID. Returns `null` if the session's location doesn't have a POS Pro subscription.
      */
     public function selectPointOfSaleDevicePaymentSession(ShopifyRootPointOfSaleDevicePaymentSessionArgumentsObject $argsObject): ShopifyPointOfSaleDevicePaymentSessionQueryObject
     {

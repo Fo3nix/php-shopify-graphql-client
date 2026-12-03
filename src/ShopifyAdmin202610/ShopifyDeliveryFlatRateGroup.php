@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryRateGroupConditions;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryFlatRate;
 
 /**
@@ -13,6 +14,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyDeliveryFlatRate;
 class ShopifyDeliveryFlatRateGroup implements ShopifyDeliveryOptionDefinitionRateGroup
 {
     protected $conditions;
+    protected $createdAt;
     protected $id;
     protected $rate;
 
@@ -25,6 +27,17 @@ class ShopifyDeliveryFlatRateGroup implements ShopifyDeliveryOptionDefinitionRat
     public function getConditions(): ?ShopifyDeliveryRateGroupConditions
     {
         return $this->conditions;
+    }
+
+    
+    /**
+     * The date and time when the rate group was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -59,6 +72,9 @@ class ShopifyDeliveryFlatRateGroup implements ShopifyDeliveryOptionDefinitionRat
             if (isset($data['conditions']) && $data['conditions'] !== null) {
                 $instance->conditions = ShopifyDeliveryRateGroupConditions::fromArray($data['conditions']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -90,6 +106,9 @@ class ShopifyDeliveryFlatRateGroup implements ShopifyDeliveryOptionDefinitionRat
             $data = [];
             if ($this->conditions !== null) {
                 $data['conditions'] = $this->conditions->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

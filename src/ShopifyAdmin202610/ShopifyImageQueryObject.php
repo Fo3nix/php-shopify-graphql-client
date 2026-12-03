@@ -22,6 +22,17 @@ class ShopifyImageQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the image was created.
+     * Returns `null` for an image that Shopify doesn't store, such as an image that comes only from a URL.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The original height of the image in pixels. Returns `null` if the image isn't hosted by Shopify.
      */
     public function selectHeight(): static

@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCheckoutAndAccountsConfiguration;
+use Carbon\Carbon;
 
 /**
  * A rollout treatment change that publishes a checkout and accounts configuration for the buyers the treatment serves, without changing the shop's globally published configuration. Returned by [`RolloutTreatment.changes`](https://shopify.dev/docs/api/admin-graphql/latest/objects/RolloutTreatment#field-RolloutTreatment.fields.changes).
@@ -10,6 +11,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCheckoutAndAccountsConfigura
 class ShopifyRolloutCheckoutAndAccountsConfigurationPublishChange implements ShopifyRolloutChange, ShopifyRolloutCheckoutAndAccountsConfigurationChange
 {
     protected $checkoutAndAccountsConfiguration;
+    protected $createdAt;
     protected $id;
 
     
@@ -21,6 +23,17 @@ class ShopifyRolloutCheckoutAndAccountsConfigurationPublishChange implements Sho
     public function getCheckoutAndAccountsConfiguration(): ?ShopifyCheckoutAndAccountsConfiguration
     {
         return $this->checkoutAndAccountsConfiguration;
+    }
+
+    
+    /**
+     * The date and time when the treatment's record of this change was created. When a later edit of the treatment creates the record again, this is the time of that edit, not the time when the change was first made.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -43,6 +56,9 @@ class ShopifyRolloutCheckoutAndAccountsConfigurationPublishChange implements Sho
             $instance = new self();
             if (isset($data['checkoutAndAccountsConfiguration']) && $data['checkoutAndAccountsConfiguration'] !== null) {
                 $instance->checkoutAndAccountsConfiguration = ShopifyCheckoutAndAccountsConfiguration::fromArray($data['checkoutAndAccountsConfiguration']);
+            }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
             }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
@@ -72,6 +88,9 @@ class ShopifyRolloutCheckoutAndAccountsConfigurationPublishChange implements Sho
             $data = [];
             if ($this->checkoutAndAccountsConfiguration !== null) {
                 $data['checkoutAndAccountsConfiguration'] = $this->checkoutAndAccountsConfiguration->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

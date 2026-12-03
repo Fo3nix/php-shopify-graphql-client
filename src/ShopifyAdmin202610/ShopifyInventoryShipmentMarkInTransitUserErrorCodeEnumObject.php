@@ -10,9 +10,9 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyInventoryShipmentMarkInTransitUserErrorCodeEnumObject extends EnumObject
 {
     /**
-     * The shipment was not found.
+     * The quantity is invalid.
      */
-    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
+    const INVALID_QUANTITY = "INVALID_QUANTITY";
     /**
      * Current shipment status does not support this operation.
      */
@@ -22,18 +22,6 @@ class ShopifyInventoryShipmentMarkInTransitUserErrorCodeEnumObject extends EnumO
      */
     const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
     /**
-     * The item is not stocked at the intended location.
-     */
-    const INVENTORY_STATE_NOT_ACTIVE = "INVENTORY_STATE_NOT_ACTIVE";
-    /**
-     * The item does not track inventory.
-     */
-    const UNTRACKED_ITEM = "UNTRACKED_ITEM";
-    /**
-     * The quantity is invalid.
-     */
-    const INVALID_QUANTITY = "INVALID_QUANTITY";
-    /**
      * The list of line items is empty.
      */
     const ITEMS_EMPTY = "ITEMS_EMPTY";
@@ -42,7 +30,19 @@ class ShopifyInventoryShipmentMarkInTransitUserErrorCodeEnumObject extends EnumO
      */
     const LOCATION_NOT_ACTIVE = "LOCATION_NOT_ACTIVE";
     /**
+     * The shipment was not found.
+     */
+    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
+    /**
+     * The item does not track inventory.
+     */
+    const UNTRACKED_ITEM = "UNTRACKED_ITEM";
+    /**
      * Failed to activate inventory at location.
      */
     const ACTIVATION_FAILED = "ACTIVATION_FAILED";
+    /**
+     * The item is not stocked at the intended location.
+     */
+    const INVENTORY_STATE_NOT_ACTIVE = "INVENTORY_STATE_NOT_ACTIVE";
 }

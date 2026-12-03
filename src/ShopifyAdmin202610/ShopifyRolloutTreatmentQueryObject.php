@@ -12,7 +12,7 @@ class ShopifyRolloutTreatmentQueryObject extends QueryObject
     const OBJECT_NAME = "RolloutTreatment";
 
     /**
-     * The changes this treatment makes to resources while it's served. Changes retain their `id` and `__typename` if the affected resource is deleted or inaccessible. Use `query` to filter by exact public `type`, `discount_id`, `catalog_id`, `theme_id`, or `checkout_and_accounts_configuration_id` (numeric ID or quoted GID). Theme IDs match the publish target; checkout and accounts configuration IDs match either swap source or publish target. Each resource-ID filter matches only readable, available resources.
+     * The changes this treatment makes to resources while it's served. Changes retain their `id` and `__typename` if the affected resource is deleted or inaccessible. Use `query` to filter by exact public `type`, `discount_id`, `catalog_id`, `theme_id`, or `checkout_and_accounts_configuration_id` (numeric ID or quoted GID). Theme IDs match the theme a change publishes or edits; checkout and accounts configuration IDs match either swap source or publish target. Each resource-ID filter matches only readable, available resources.
      */
     public function selectChanges(?ShopifyRolloutTreatmentChangesArgumentsObject $argsObject = null): ShopifyRolloutChangeConnectionQueryObject
     {

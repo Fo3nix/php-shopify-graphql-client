@@ -15,6 +15,16 @@ class ShopifyOrderAttributionDefinitionQueryObject extends QueryObject
     const OBJECT_NAME = "OrderAttributionDefinition";
 
     /**
+     * The date and time when the order attribution definition was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A human-readable name for the definition, displayed in Shopify Admin and on order details.
      */
     public function selectDisplayName(): static

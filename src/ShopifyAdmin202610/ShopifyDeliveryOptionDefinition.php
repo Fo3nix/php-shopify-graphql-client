@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202610;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyMoneyV2;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyCollectionConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyLocationConnection;
@@ -11,6 +12,14 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202610\ShopifyLocationConnection;
  */
 interface ShopifyDeliveryOptionDefinition
 {
+    
+    /**
+     * The date and time when the shipping option was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * The currency used for all money values in this shipping option.

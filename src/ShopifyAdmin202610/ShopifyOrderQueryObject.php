@@ -1354,7 +1354,7 @@ class ShopifyOrderQueryObject extends QueryObject
     }
 
     /**
-     * The URL of the source that the order originated from, if found in the domain registry. Returns `null` if the source URL isn't in the domain registry.
+     * The URL of the source that the order originated from, as set by the app that created the order. The URL isn't always secure: it can use `http`, and Shopify doesn't verify that the app owns the URL's domain. Check that the URL uses `https` before you link to it. A URL without a scheme is returned with `https`. Returns `null` if the order was created more than 30 days ago, if the URL isn't a valid `http` or `https` URL, or if the app that created the order isn't a sales channel.
      */
     public function selectRegisteredSourceUrl(): static
     {
