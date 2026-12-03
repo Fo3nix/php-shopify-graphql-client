@@ -10,6 +10,10 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyCollectionSortKeysEnumObject extends EnumObject
 {
     /**
+     * Sort by the `created_at` value.
+     */
+    const CREATED_AT = "CREATED_AT";
+    /**
      * Sort by the `id` value.
      */
     const ID = "ID";

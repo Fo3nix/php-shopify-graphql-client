@@ -17,7 +17,7 @@ class ShopifyFulfillmentOrderLineItemFinancialSummary
 
     
     /**
-     * The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order.For the full picture of applied discounts, see discountAllocations.
+     * The approximate split price of a line item unit, in shop and presentment currencies. This value doesn't include discounts applied to the entire order. For the full picture of applied discounts, see discountAllocations.
      *
      * @return ShopifyMoneyBag
      */

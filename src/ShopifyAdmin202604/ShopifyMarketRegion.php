@@ -2,11 +2,21 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
+
 /**
  * A geographic region which comprises a market.
  */
 interface ShopifyMarketRegion
 {
+    
+    /**
+     * The date and time when the region was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * A globally-unique ID.

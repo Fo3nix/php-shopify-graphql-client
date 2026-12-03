@@ -45,7 +45,7 @@ class ShopifyStagedMediaUploadTargetQueryObject extends QueryObject
     }
 
     /**
-     * The URL to use when sending an request to upload the file. Should be used in conjunction with
+     * The URL to use when sending a request to upload the file. Should be used in conjunction with
      * the parameters field.
      */
     public function selectUrl(): static

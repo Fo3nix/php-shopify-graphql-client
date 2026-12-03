@@ -22,7 +22,7 @@ class ShopifyProductStatusEnumObject extends EnumObject
      */
     const DRAFT = "DRAFT";
     /**
-     * The product is active but you need a direct link to view it. The product doesn't show up in search, collections, or product recommendations. It will be returned in Storefront API and Liquid only when referenced individually by handle, id, or metafield reference.This status is only visible from 2025-10 and up, is translated to active in older versions and can't be changed from unlisted in older versions.
+     * The product is active but you need a direct link to view it. The product doesn't show up in search, collections, or product recommendations. It will be returned in Storefront API and Liquid only when referenced individually by handle, id, or metafield reference. This status is only visible from 2025-10 and up, is translated to active in older versions and can't be changed from unlisted in older versions.
      */
     const UNLISTED = "UNLISTED";
 }

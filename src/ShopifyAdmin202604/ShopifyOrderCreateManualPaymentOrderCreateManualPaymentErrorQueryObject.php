@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * An error that occurs during the execution of a order create manual payment mutation.
+ * An error that occurs during the execution of an order create manual payment mutation.
  */
 class ShopifyOrderCreateManualPaymentOrderCreateManualPaymentErrorQueryObject extends QueryObject
 {

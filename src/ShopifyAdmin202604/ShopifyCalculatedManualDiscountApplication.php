@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyPricingValueHydrator;
 
 /**
@@ -11,6 +12,7 @@ class ShopifyCalculatedManualDiscountApplication implements ShopifyCalculatedDis
 {
     protected $allocationMethod;
     protected $appliedTo;
+    protected $createdAt;
     protected $description;
     protected $id;
     protected $targetSelection;
@@ -37,6 +39,17 @@ class ShopifyCalculatedManualDiscountApplication implements ShopifyCalculatedDis
     public function getAppliedTo(): ?string
     {
         return $this->appliedTo;
+    }
+
+    
+    /**
+     * The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -107,6 +120,9 @@ class ShopifyCalculatedManualDiscountApplication implements ShopifyCalculatedDis
             if (isset($data['appliedTo']) && $data['appliedTo'] !== null) {
                 $instance->appliedTo = $data['appliedTo'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -150,6 +166,9 @@ class ShopifyCalculatedManualDiscountApplication implements ShopifyCalculatedDis
             }
             if ($this->appliedTo !== null) {
                 $data['appliedTo'] = $this->appliedTo;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

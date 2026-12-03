@@ -26,6 +26,16 @@ class ShopifyCashActivityInterfaceObject extends InterfaceObject
     }
 
     /**
+     * The date and time when the ledger entry of the activity was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The point of sale device payment session associated with the activity.
      */
     public function selectPaymentSession(?ShopifyCashActivityPaymentSessionArgumentsObject $argsObject = null): ShopifyPointOfSaleDevicePaymentSessionQueryObject

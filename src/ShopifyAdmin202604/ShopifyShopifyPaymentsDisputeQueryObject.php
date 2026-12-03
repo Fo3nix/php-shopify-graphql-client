@@ -26,6 +26,16 @@ class ShopifyShopifyPaymentsDisputeQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the dispute was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The evidence associated with the dispute.
      */
     public function selectDisputeEvidence(?ShopifyShopifyPaymentsDisputeDisputeEvidenceArgumentsObject $argsObject = null): ShopifyShopifyPaymentsDisputeEvidenceQueryObject

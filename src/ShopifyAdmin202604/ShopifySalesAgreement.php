@@ -22,6 +22,14 @@ interface ShopifySalesAgreement
 
     
     /**
+     * The date and time when the sales agreement was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
+    
+    /**
      * The date and time at which the agreement occurred.
      *
      * @return Carbon

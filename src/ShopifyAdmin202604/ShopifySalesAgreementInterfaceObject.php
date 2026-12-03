@@ -26,6 +26,16 @@ class ShopifySalesAgreementInterfaceObject extends InterfaceObject
     }
 
     /**
+     * The date and time when the sales agreement was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The date and time at which the agreement occurred.
      */
     public function selectHappenedAt(): static

@@ -10,6 +10,10 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyCheckoutAndAccountsConfigurationBrandingShadowEnumObject extends EnumObject
 {
     /**
+     * The None shadow.
+     */
+    const NONE = "NONE";
+    /**
      * The Small 200 shadow.
      */
     const SMALL_200 = "SMALL_200";

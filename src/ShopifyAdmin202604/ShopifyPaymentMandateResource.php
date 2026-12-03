@@ -2,6 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
+
 /**
  * A payment mandate with resource information, representing the permission
  * the owner of the payment instrument gives to the merchant to debit it
@@ -9,8 +11,20 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
  */
 class ShopifyPaymentMandateResource
 {
+    protected $createdAt;
     protected $resourceId;
     protected $resourceType;
+
+    
+    /**
+     * The date and time when the payment mandate was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -41,6 +55,9 @@ class ShopifyPaymentMandateResource
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['resourceId']) && $data['resourceId'] !== null) {
                 $instance->resourceId = $data['resourceId'];
             }
@@ -70,6 +87,9 @@ class ShopifyPaymentMandateResource
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->resourceId !== null) {
                 $data['resourceId'] = $this->resourceId;
             }

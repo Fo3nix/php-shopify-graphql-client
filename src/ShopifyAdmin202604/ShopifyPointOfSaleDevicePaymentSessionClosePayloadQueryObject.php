@@ -12,7 +12,7 @@ class ShopifyPointOfSaleDevicePaymentSessionClosePayloadQueryObject extends Quer
     const OBJECT_NAME = "PointOfSaleDevicePaymentSessionClosePayload";
 
     /**
-     * The closed point of sale device payment session.
+     * The closed point of sale device payment session. Returns `null` if the session's location doesn't have a POS Pro subscription, even though the session is closed.
      */
     public function selectPointOfSaleDevicePaymentSession(?ShopifyPointOfSaleDevicePaymentSessionClosePayloadPointOfSaleDevicePaymentSessionArgumentsObject $argsObject = null): ShopifyPointOfSaleDevicePaymentSessionQueryObject
     {

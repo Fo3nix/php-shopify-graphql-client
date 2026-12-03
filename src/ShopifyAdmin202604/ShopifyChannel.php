@@ -5,6 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyApp;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyResourcePublicationConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyCollectionConnection;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyNavigationItem;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyProductPublicationConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyProductConnection;
@@ -25,6 +26,7 @@ class ShopifyChannel implements ShopifyNode
     protected $app;
     protected $collectionPublicationsV3;
     protected $collections;
+    protected $createdAt;
     protected $handle;
     protected $hasCollection;
     protected $id;
@@ -92,6 +94,17 @@ class ShopifyChannel implements ShopifyNode
     public function getCollections(): ?ShopifyCollectionConnection
     {
         return $this->collections;
+    }
+
+    
+    /**
+     * The date and time when the channel was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -259,6 +272,9 @@ class ShopifyChannel implements ShopifyNode
             if (isset($data['collections']) && $data['collections'] !== null) {
                 $instance->collections = ShopifyCollectionConnection::fromArray($data['collections']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['handle']) && $data['handle'] !== null) {
                 $instance->handle = $data['handle'];
             }
@@ -335,6 +351,9 @@ class ShopifyChannel implements ShopifyNode
             }
             if ($this->collections !== null) {
                 $data['collections'] = $this->collections->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->handle !== null) {
                 $data['handle'] = $this->handle;

@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 use GraphQL\SchemaObject\EnumObject;
 
 /**
- * Represents a percentage price adjustment type.
+ * Represents the type of a price list adjustment.
  */
 class ShopifyPriceListAdjustmentTypeEnumObject extends EnumObject
 {

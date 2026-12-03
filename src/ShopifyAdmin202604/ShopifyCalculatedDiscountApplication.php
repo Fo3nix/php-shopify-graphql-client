@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyPricingValueHydrator;
 
 /**
@@ -24,6 +25,14 @@ interface ShopifyCalculatedDiscountApplication
      * @return string A ShopifyDiscountApplicationLevelEnumObject value
      */
     public function getAppliedTo(): ?string;
+
+    
+    /**
+     * The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

@@ -37,6 +37,16 @@ class ShopifyCartTransformQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the cart transform was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The ID for the Cart Transform function.
      */
     public function selectFunctionId(): static

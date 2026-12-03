@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 use GraphQL\SchemaObject\EnumObject;
 
 /**
- * The valid types of actions a user should be able to perform in an financial app.
+ * The valid types of actions a user should be able to perform in a financial app.
  */
 class ShopifyBankingFinanceAppAccessEnumObject extends EnumObject
 {

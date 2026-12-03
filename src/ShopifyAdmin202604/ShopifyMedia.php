@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMediaError;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMediaWarning;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMediaPreviewImage;
@@ -18,6 +19,14 @@ interface ShopifyMedia
      * @return string
      */
     public function getAlt(): ?string;
+
+    
+    /**
+     * The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) when the file was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

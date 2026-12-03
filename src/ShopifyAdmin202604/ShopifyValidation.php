@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyFunctionsErrorHistory;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMetafieldDefinitionConnection;
@@ -16,6 +17,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyShopifyFunction;
 class ShopifyValidation implements ShopifyHasMetafieldDefinitions, ShopifyHasMetafields, ShopifyNode
 {
     protected $blockOnFailure;
+    protected $createdAt;
     protected $enabled;
     protected $errorHistory;
     protected $id;
@@ -34,6 +36,17 @@ class ShopifyValidation implements ShopifyHasMetafieldDefinitions, ShopifyHasMet
     public function getBlockOnFailure(): ?bool
     {
         return $this->blockOnFailure;
+    }
+
+    
+    /**
+     * The date and time when the validation was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -137,6 +150,9 @@ class ShopifyValidation implements ShopifyHasMetafieldDefinitions, ShopifyHasMet
             if (isset($data['blockOnFailure']) && $data['blockOnFailure'] !== null) {
                 $instance->blockOnFailure = $data['blockOnFailure'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['enabled']) && $data['enabled'] !== null) {
                 $instance->enabled = $data['enabled'];
             }
@@ -186,6 +202,9 @@ class ShopifyValidation implements ShopifyHasMetafieldDefinitions, ShopifyHasMet
             $data = [];
             if ($this->blockOnFailure !== null) {
                 $data['blockOnFailure'] = $this->blockOnFailure;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->enabled !== null) {
                 $data['enabled'] = $this->enabled;

@@ -98,6 +98,16 @@ class ShopifyPublicationQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the publication was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Whether the collection is available to the publication.
      */
     public function selectHasCollection(): static

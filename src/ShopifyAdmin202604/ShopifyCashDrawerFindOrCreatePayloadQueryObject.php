@@ -12,7 +12,7 @@ class ShopifyCashDrawerFindOrCreatePayloadQueryObject extends QueryObject
     const OBJECT_NAME = "CashDrawerFindOrCreatePayload";
 
     /**
-     * The cash drawer.
+     * The cash drawer. Returns `null` if the location doesn't have a POS Pro subscription, even though the cash drawer is found or created and the device is assigned to it.
      */
     public function selectCashDrawer(?ShopifyCashDrawerFindOrCreatePayloadCashDrawerArgumentsObject $argsObject = null): ShopifyCashDrawerQueryObject
     {

@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * Errors related to order customer removal.
+ * An error that happens when `collectionReorderProducts` can't reorder the products of a collection.
  */
 class ShopifyCollectionReorderProductsUserErrorQueryObject extends QueryObject
 {

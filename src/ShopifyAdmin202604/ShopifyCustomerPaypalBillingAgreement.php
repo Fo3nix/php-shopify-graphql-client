@@ -38,7 +38,7 @@ class ShopifyCustomerPaypalBillingAgreement
 
     
     /**
-     * Whether the payment method can be revoked.The payment method can be revoked if there are no active subscription contracts.
+     * Whether the payment method can be revoked. The payment method can be revoked if there are no active subscription contracts.
      *
      * @return bool
      */
@@ -49,7 +49,7 @@ class ShopifyCustomerPaypalBillingAgreement
 
     
     /**
-     * The customers's PayPal account email address.
+     * The customer's PayPal account email address.
      *
      * @return string
      */

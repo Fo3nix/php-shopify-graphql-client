@@ -2,15 +2,29 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
+
 /**
  * A segment and its corresponding saved search.
  * For example, you can use `SegmentMigration` to retrieve the segment ID that corresponds to a saved search ID.
  */
 class ShopifySegmentMigration
 {
+    protected $createdAt;
     protected $id;
     protected $savedSearchId;
     protected $segmentId;
+
+    
+    /**
+     * The date and time when the segment migration was created. This isn't the creation time of the segment or the saved search.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -52,6 +66,9 @@ class ShopifySegmentMigration
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -84,6 +101,9 @@ class ShopifySegmentMigration
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->id !== null) {
                 $data['id'] = $this->id;
             }

@@ -32,6 +32,16 @@ class ShopifyCalculatedAutomaticDiscountApplicationQueryObject extends QueryObje
     }
 
     /**
+     * The date and time when the discount application was created. For a discount that the edit adds, the date and time when the edit staged it.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The description of discount application. Indicates the reason why the discount was applied.
      */
     public function selectDescription(): static

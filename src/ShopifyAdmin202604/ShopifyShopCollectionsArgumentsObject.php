@@ -82,6 +82,7 @@ class ShopifyShopCollectionsArgumentsObject extends ArgumentsObject
      * | ---- | ---- | ---- | ---- | ---- | ---- |
      * | default | string | Filter by a case-insensitive search of multiple fields in a document. | | | - `query=Bob Norman`<br/> - `query=title:green hoodie` |
      * | collection_type | string | | - `custom`<br/> - `smart` |
+     * | created_at | time | Filter by creation date and time. | | | - `created_at:>'2020-10-21T23:39:20Z'`<br/> - `created_at:<now`<br/> - `created_at:<='2024'` |
      * | handle | string |
      * | id | id | Filter by `id` range. | | | - `id:1234`<br/> - `id:>=1234`<br/> - `id:<=1234` |
      * | product_id | id | Filter by collections containing a product by its ID. |

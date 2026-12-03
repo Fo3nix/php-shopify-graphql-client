@@ -12,7 +12,7 @@ class ShopifyPointOfSaleDevicePaymentSessionCountPayloadQueryObject extends Quer
     const OBJECT_NAME = "PointOfSaleDevicePaymentSessionCountPayload";
 
     /**
-     * The point of sale device payment session after recording the count.
+     * The point of sale device payment session after recording the count. Returns `null` if the session's location doesn't have a POS Pro subscription, even though the count is recorded.
      */
     public function selectPointOfSaleDevicePaymentSession(?ShopifyPointOfSaleDevicePaymentSessionCountPayloadPointOfSaleDevicePaymentSessionArgumentsObject $argsObject = null): ShopifyPointOfSaleDevicePaymentSessionQueryObject
     {
