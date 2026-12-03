@@ -14,6 +14,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
 class ShopifyReturnAgreement implements ShopifySalesAgreement
 {
     protected $app;
+    protected $createdAt;
     protected $happenedAt;
     protected $id;
     protected $reason;
@@ -30,6 +31,17 @@ class ShopifyReturnAgreement implements ShopifySalesAgreement
     public function getApp(): ?ShopifyApp
     {
         return $this->app;
+    }
+
+    
+    /**
+     * The date and time when the sales agreement was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -108,6 +120,9 @@ class ShopifyReturnAgreement implements ShopifySalesAgreement
             if (isset($data['app']) && $data['app'] !== null) {
                 $instance->app = ShopifyApp::fromArray($data['app']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['happenedAt']) && $data['happenedAt'] !== null) {
                 $instance->happenedAt = new Carbon($data['happenedAt']);
             }
@@ -151,6 +166,9 @@ class ShopifyReturnAgreement implements ShopifySalesAgreement
             $data = [];
             if ($this->app !== null) {
                 $data['app'] = $this->app->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->happenedAt !== null) {
                 $data['happenedAt'] = $this->happenedAt->toIso8601String();

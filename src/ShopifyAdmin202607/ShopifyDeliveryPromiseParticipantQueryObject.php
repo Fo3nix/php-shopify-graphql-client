@@ -12,6 +12,16 @@ class ShopifyDeliveryPromiseParticipantQueryObject extends QueryObject
     const OBJECT_NAME = "DeliveryPromiseParticipant";
 
     /**
+     * The date and time when the promise participant was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The ID of the promise participant.
      */
     public function selectId(): static

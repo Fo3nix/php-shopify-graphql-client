@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyApp;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCollectionSourceExclusion;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCollectionSourceInclusion;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyProductConnection;
@@ -13,6 +14,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyProductConnection;
 class ShopifyCollectionConditionsSource implements ShopifyCollectionSource, ShopifyNode
 {
     protected $app;
+    protected $createdAt;
     protected $description;
     protected $exclusion;
     protected $id;
@@ -31,6 +33,17 @@ class ShopifyCollectionConditionsSource implements ShopifyCollectionSource, Shop
     public function getApp(): ?ShopifyApp
     {
         return $this->app;
+    }
+
+    
+    /**
+     * The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -133,6 +146,9 @@ class ShopifyCollectionConditionsSource implements ShopifyCollectionSource, Shop
             if (isset($data['app']) && $data['app'] !== null) {
                 $instance->app = ShopifyApp::fromArray($data['app']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -182,6 +198,9 @@ class ShopifyCollectionConditionsSource implements ShopifyCollectionSource, Shop
             $data = [];
             if ($this->app !== null) {
                 $data['app'] = $this->app->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

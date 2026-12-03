@@ -18,23 +18,23 @@ class ShopifyInventoryShipmentRemoveItemsUserErrorCodeEnumObject extends EnumObj
      */
     const INTERNAL_ERROR = "INTERNAL_ERROR";
     /**
-     * The shipment was not found.
+     * The quantity is invalid.
      */
-    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
-    /**
-     * The item was not found.
-     */
-    const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
+    const INVALID_QUANTITY = "INVALID_QUANTITY";
     /**
      * Current shipment status does not support this operation.
      */
     const INVALID_SHIPMENT_STATUS = "INVALID_SHIPMENT_STATUS";
     /**
+     * The item was not found.
+     */
+    const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
+    /**
      * The location selected is not active.
      */
     const LOCATION_NOT_ACTIVE = "LOCATION_NOT_ACTIVE";
     /**
-     * The quantity is invalid.
+     * The shipment was not found.
      */
-    const INVALID_QUANTITY = "INVALID_QUANTITY";
+    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
 }

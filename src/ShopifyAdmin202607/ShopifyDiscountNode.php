@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyDiscountHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyEventConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafield;
@@ -19,12 +20,24 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafieldConnection;
  */
 class ShopifyDiscountNode implements ShopifyHasEvents, ShopifyHasMetafieldDefinitions, ShopifyHasMetafields, ShopifyNode
 {
+    protected $createdAt;
     protected $discount;
     protected $events;
     protected $id;
     protected $metafield;
     protected $metafieldDefinitions;
     protected $metafields;
+
+    
+    /**
+     * The date and time when the discount was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -105,6 +118,9 @@ class ShopifyDiscountNode implements ShopifyHasEvents, ShopifyHasMetafieldDefini
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['discount']) && $data['discount'] !== null) {
                 $instance->discount = ShopifyDiscountHydrator::fromArray($data['discount']);
             }
@@ -146,6 +162,9 @@ class ShopifyDiscountNode implements ShopifyHasEvents, ShopifyHasMetafieldDefini
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->discount !== null) {
                 $data['discount'] = ShopifyDiscountHydrator::toArray($this->discount);
             }

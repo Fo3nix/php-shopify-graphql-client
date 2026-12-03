@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyReturnReasonDefinition;
 
 /**
@@ -9,6 +10,14 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyReturnReasonDefinition;
  */
 interface ShopifyReturnLineItemType extends ShopifyNode
 {
+    
+    /**
+     * The date and time when the return line item was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * A note from the customer that describes the item to be returned. Maximum length: 300 characters.

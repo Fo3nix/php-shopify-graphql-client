@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyResourceOperationHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyResourceOperation;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyPriceList;
@@ -15,6 +16,14 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyPublication;
  */
 interface ShopifyCatalog extends ShopifyNode
 {
+    
+    /**
+     * The date and time when the catalog was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
+
     
     /**
      * A globally-unique ID.

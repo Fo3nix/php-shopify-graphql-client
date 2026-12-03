@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyDeliveryCondition;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyDeliveryRateProviderHydrator;
 
@@ -12,6 +13,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyDeliveryRateProviderHydrator
 class ShopifyDeliveryMethodDefinition implements ShopifyNode
 {
     protected $active;
+    protected $createdAt;
     protected $description;
     protected $id;
     protected $methodConditions;
@@ -27,6 +29,17 @@ class ShopifyDeliveryMethodDefinition implements ShopifyNode
     public function getActive(): ?bool
     {
         return $this->active;
+    }
+
+    
+    /**
+     * The date and time when the method definition was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -94,6 +107,9 @@ class ShopifyDeliveryMethodDefinition implements ShopifyNode
             if (isset($data['active']) && $data['active'] !== null) {
                 $instance->active = $data['active'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -134,6 +150,9 @@ class ShopifyDeliveryMethodDefinition implements ShopifyNode
             $data = [];
             if ($this->active !== null) {
                 $data['active'] = $this->active;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

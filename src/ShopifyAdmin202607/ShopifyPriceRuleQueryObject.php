@@ -430,7 +430,7 @@ class ShopifyPriceRuleQueryObject extends QueryObject
     }
 
     /**
-     * The maximum number of times that the price rule can be used in total.
+     * The maximum number of times that each discount code of the price rule can be used, counted across all customers.
      */
     public function selectUsageLimit(): static
     {

@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyApp;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCollection;
+use Carbon\Carbon;
 
 /**
  * A collection source whose membership comes from one or more referenced collections (sub-collections).
@@ -15,6 +16,7 @@ class ShopifyCollectionSubCollectionsSource implements ShopifyCollectionSource, 
 {
     protected $app;
     protected $collections;
+    protected $createdAt;
     protected $description;
     protected $id;
     protected $title;
@@ -39,6 +41,17 @@ class ShopifyCollectionSubCollectionsSource implements ShopifyCollectionSource, 
     public function getCollections(): ?array
     {
         return $this->collections;
+    }
+
+    
+    /**
+     * The date and time when the source was created. For a storefront slot source, the date and time when its storefront slot was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -87,6 +100,9 @@ class ShopifyCollectionSubCollectionsSource implements ShopifyCollectionSource, 
             if (isset($data['collections']) && $data['collections'] !== null) {
                 $instance->collections = array_map(function($item) { return ShopifyCollection::fromArray($item); }, $data['collections']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -124,6 +140,9 @@ class ShopifyCollectionSubCollectionsSource implements ShopifyCollectionSource, 
             }
             if ($this->collections !== null) {
                 $data['collections'] = array_map(function($item) { return $item->asArray(); }, $this->collections);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

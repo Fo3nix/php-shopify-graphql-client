@@ -11,7 +11,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyLocation;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyPointOfSaleDevice;
 
 /**
- * Tracks the payment activity for a point of sale device.
+ * Tracks the payment activity for a point of sale device. Data is returned only if the session's location has a POS Pro subscription.
  */
 class ShopifyPointOfSaleDevicePaymentSession implements ShopifyNode
 {
@@ -24,6 +24,7 @@ class ShopifyPointOfSaleDevicePaymentSession implements ShopifyNode
     protected $closingNote;
     protected $closingStaffMember;
     protected $closingTime;
+    protected $createdAt;
     protected $currency;
     protected $expectedCashAtClose;
     protected $expectedCashAtOpen;
@@ -79,7 +80,7 @@ class ShopifyPointOfSaleDevicePaymentSession implements ShopifyNode
 
     
     /**
-     * The cash drawer associated with the point of sale device payment session. The session's sales and cash tracking activity will affect the cash drawer's balance.
+     * The cash drawer associated with the point of sale device payment session. The session's sales and cash tracking activity will affect the cash drawer's balance. Returns an access denied error if the cash drawer's location doesn't have a POS Pro subscription.
      *
      * @return ShopifyCashDrawer
      */
@@ -141,6 +142,17 @@ class ShopifyPointOfSaleDevicePaymentSession implements ShopifyNode
     public function getClosingTime(): ?Carbon
     {
         return $this->closingTime;
+    }
+
+    
+    /**
+     * The date and time when the point of sale device payment session was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -386,6 +398,9 @@ class ShopifyPointOfSaleDevicePaymentSession implements ShopifyNode
             if (isset($data['closingTime']) && $data['closingTime'] !== null) {
                 $instance->closingTime = new Carbon($data['closingTime']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['currency']) && $data['currency'] !== null) {
                 $instance->currency = $data['currency'];
             }
@@ -492,6 +507,9 @@ class ShopifyPointOfSaleDevicePaymentSession implements ShopifyNode
             }
             if ($this->closingTime !== null) {
                 $data['closingTime'] = $this->closingTime->toIso8601String();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->currency !== null) {
                 $data['currency'] = $this->currency;

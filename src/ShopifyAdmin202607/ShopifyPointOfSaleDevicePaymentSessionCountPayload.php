@@ -15,7 +15,7 @@ class ShopifyPointOfSaleDevicePaymentSessionCountPayload
 
     
     /**
-     * The point of sale device payment session after recording the count.
+     * The point of sale device payment session after recording the count. Returns `null` if the session's location doesn't have a POS Pro subscription, even though the count is recorded.
      *
      * @return ShopifyPointOfSaleDevicePaymentSession
      */

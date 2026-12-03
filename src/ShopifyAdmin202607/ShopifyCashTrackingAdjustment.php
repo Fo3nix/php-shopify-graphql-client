@@ -3,15 +3,16 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
-use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
 use Carbon\Carbon;
+use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
 
 /**
- * Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift.
+ * Tracks an adjustment to the cash in a cash tracking session for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
  */
 class ShopifyCashTrackingAdjustment implements ShopifyNode
 {
     protected $cash;
+    protected $createdAt;
     protected $id;
     protected $note;
     protected $staffMember;
@@ -26,6 +27,17 @@ class ShopifyCashTrackingAdjustment implements ShopifyNode
     public function getCash(): ?ShopifyMoneyV2
     {
         return $this->cash;
+    }
+
+    
+    /**
+     * The date and time when the cash tracking adjustment was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -82,6 +94,9 @@ class ShopifyCashTrackingAdjustment implements ShopifyNode
             if (isset($data['cash']) && $data['cash'] !== null) {
                 $instance->cash = ShopifyMoneyV2::fromArray($data['cash']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -119,6 +134,9 @@ class ShopifyCashTrackingAdjustment implements ShopifyNode
             $data = [];
             if ($this->cash !== null) {
                 $data['cash'] = $this->cash->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

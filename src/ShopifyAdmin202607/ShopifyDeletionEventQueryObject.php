@@ -14,6 +14,16 @@ class ShopifyDeletionEventQueryObject extends QueryObject
     const OBJECT_NAME = "DeletionEvent";
 
     /**
+     * The date and time when the deletion event was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The date and time when the deletion event for the related resource was generated.
      */
     public function selectOccurredAt(): static

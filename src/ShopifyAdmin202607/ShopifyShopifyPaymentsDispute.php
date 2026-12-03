@@ -3,8 +3,8 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
-use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyShopifyPaymentsDisputeEvidence;
 use Carbon\Carbon;
+use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyShopifyPaymentsDisputeEvidence;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyOrder;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyShopifyPaymentsDisputeReasonDetails;
 
@@ -14,6 +14,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyShopifyPaymentsDisputeReason
 class ShopifyShopifyPaymentsDispute implements ShopifyLegacyInteroperability, ShopifyNode
 {
     protected $amount;
+    protected $createdAt;
     protected $disputeEvidence;
     protected $evidenceDueBy;
     protected $evidenceSentOn;
@@ -35,6 +36,17 @@ class ShopifyShopifyPaymentsDispute implements ShopifyLegacyInteroperability, Sh
     public function getAmount(): ?ShopifyMoneyV2
     {
         return $this->amount;
+    }
+
+    
+    /**
+     * The date and time when the dispute was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -168,6 +180,9 @@ class ShopifyShopifyPaymentsDispute implements ShopifyLegacyInteroperability, Sh
             if (isset($data['amount']) && $data['amount'] !== null) {
                 $instance->amount = ShopifyMoneyV2::fromArray($data['amount']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['disputeEvidence']) && $data['disputeEvidence'] !== null) {
                 $instance->disputeEvidence = ShopifyShopifyPaymentsDisputeEvidence::fromArray($data['disputeEvidence']);
             }
@@ -226,6 +241,9 @@ class ShopifyShopifyPaymentsDispute implements ShopifyLegacyInteroperability, Sh
             $data = [];
             if ($this->amount !== null) {
                 $data['amount'] = $this->amount->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->disputeEvidence !== null) {
                 $data['disputeEvidence'] = $this->disputeEvidence->asArray();

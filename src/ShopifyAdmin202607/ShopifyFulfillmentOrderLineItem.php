@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyFulfillmentOrderLineItemFinancialSummary;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyImage;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyLineItem;
@@ -18,6 +19,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyWeight;
  */
 class ShopifyFulfillmentOrderLineItem implements ShopifyNode
 {
+    protected $createdAt;
     protected $financialSummaries;
     protected $id;
     protected $image;
@@ -35,6 +37,17 @@ class ShopifyFulfillmentOrderLineItem implements ShopifyNode
     protected $vendor;
     protected $warnings;
     protected $weight;
+
+    
+    /**
+     * The date and time when the fulfillment order line item was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -230,6 +243,9 @@ class ShopifyFulfillmentOrderLineItem implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['financialSummaries']) && $data['financialSummaries'] !== null) {
                 $instance->financialSummaries = array_map(function($item) { return ShopifyFulfillmentOrderLineItemFinancialSummary::fromArray($item); }, $data['financialSummaries']);
             }
@@ -304,6 +320,9 @@ class ShopifyFulfillmentOrderLineItem implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->financialSummaries !== null) {
                 $data['financialSummaries'] = array_map(function($item) { return $item->asArray(); }, $this->financialSummaries);
             }

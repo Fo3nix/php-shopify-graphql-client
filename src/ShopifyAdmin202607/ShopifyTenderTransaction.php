@@ -3,8 +3,8 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
-use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyOrder;
 use Carbon\Carbon;
+use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyOrder;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyTenderTransactionDetailsHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
 
@@ -16,6 +16,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
 class ShopifyTenderTransaction implements ShopifyNode
 {
     protected $amount;
+    protected $createdAt;
     protected $id;
     protected $order;
     protected $paymentMethod;
@@ -34,6 +35,17 @@ class ShopifyTenderTransaction implements ShopifyNode
     public function getAmount(): ?ShopifyMoneyV2
     {
         return $this->amount;
+    }
+
+    
+    /**
+     * The date and time when the tender transaction was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -134,6 +146,9 @@ class ShopifyTenderTransaction implements ShopifyNode
             if (isset($data['amount']) && $data['amount'] !== null) {
                 $instance->amount = ShopifyMoneyV2::fromArray($data['amount']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -183,6 +198,9 @@ class ShopifyTenderTransaction implements ShopifyNode
             $data = [];
             if ($this->amount !== null) {
                 $data['amount'] = $this->amount->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

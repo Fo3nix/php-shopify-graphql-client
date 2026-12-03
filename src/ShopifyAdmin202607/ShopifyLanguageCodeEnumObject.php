@@ -46,7 +46,7 @@ class ShopifyLanguageCodeEnumObject extends EnumObject
      */
     const BM = "BM";
     /**
-     * Bangla.
+     * Bengali.
      */
     const BN = "BN";
     /**
@@ -458,7 +458,7 @@ class ShopifyLanguageCodeEnumObject extends EnumObject
      */
     const SQ = "SQ";
     /**
-     * Serbian.
+     * Serbian (Latin).
      */
     const SR = "SR";
     /**

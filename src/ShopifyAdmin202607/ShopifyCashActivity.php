@@ -3,9 +3,9 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyPointOfSaleDevicePaymentSession;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
-use Carbon\Carbon;
 
 /**
  * An activity on a cash drawer.
@@ -19,6 +19,14 @@ interface ShopifyCashActivity
      * @return ShopifyMoneyV2
      */
     public function getCash(): ?ShopifyMoneyV2;
+
+    
+    /**
+     * The date and time when the ledger entry of the activity was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**

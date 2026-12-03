@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyDiscountCodeHydrator;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyEventConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafieldDefinitionConnection;
@@ -17,6 +18,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafieldConnection;
 class ShopifyDiscountCodeNode implements ShopifyHasEvents, ShopifyHasMetafieldDefinitions, ShopifyHasMetafields, ShopifyNode
 {
     protected $codeDiscount;
+    protected $createdAt;
     protected $events;
     protected $id;
     protected $metafield;
@@ -32,6 +34,17 @@ class ShopifyDiscountCodeNode implements ShopifyHasEvents, ShopifyHasMetafieldDe
     public function getCodeDiscount(): ShopifyDiscountCodeApp|ShopifyDiscountCodeBasic|ShopifyDiscountCodeBxgy|ShopifyDiscountCodeFreeShipping|null
     {
         return $this->codeDiscount;
+    }
+
+    
+    /**
+     * The date and time when the code discount was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -102,6 +115,9 @@ class ShopifyDiscountCodeNode implements ShopifyHasEvents, ShopifyHasMetafieldDe
             if (isset($data['codeDiscount']) && $data['codeDiscount'] !== null) {
                 $instance->codeDiscount = ShopifyDiscountCodeHydrator::fromArray($data['codeDiscount']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['events']) && $data['events'] !== null) {
                 $instance->events = ShopifyEventConnection::fromArray($data['events']);
             }
@@ -142,6 +158,9 @@ class ShopifyDiscountCodeNode implements ShopifyHasEvents, ShopifyHasMetafieldDe
             $data = [];
             if ($this->codeDiscount !== null) {
                 $data['codeDiscount'] = ShopifyDiscountCodeHydrator::toArray($this->codeDiscount);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->events !== null) {
                 $data['events'] = $this->events->asArray();

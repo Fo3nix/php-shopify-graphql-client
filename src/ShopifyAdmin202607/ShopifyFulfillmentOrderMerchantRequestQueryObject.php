@@ -13,6 +13,16 @@ class ShopifyFulfillmentOrderMerchantRequestQueryObject extends QueryObject
     const OBJECT_NAME = "FulfillmentOrderMerchantRequest";
 
     /**
+     * The date and time when the merchant request was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The fulfillment order associated with the merchant request.
      */
     public function selectFulfillmentOrder(?ShopifyFulfillmentOrderMerchantRequestFulfillmentOrderArgumentsObject $argsObject = null): ShopifyFulfillmentOrderQueryObject

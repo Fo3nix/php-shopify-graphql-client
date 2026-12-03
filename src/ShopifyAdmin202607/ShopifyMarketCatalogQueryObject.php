@@ -16,6 +16,16 @@ class ShopifyMarketCatalogQueryObject extends QueryObject
     const OBJECT_NAME = "MarketCatalog";
 
     /**
+     * The date and time when the catalog was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

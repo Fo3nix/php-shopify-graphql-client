@@ -12,6 +12,16 @@ class ShopifyCustomerAccountNativePageQueryObject extends QueryObject
     const OBJECT_NAME = "CustomerAccountNativePage";
 
     /**
+     * The date and time when the customer account page was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A default [cursor](https://shopify.dev/api/usage/pagination-graphql) that returns the single next record, sorted ascending by ID.
      */
     public function selectDefaultCursor(): static

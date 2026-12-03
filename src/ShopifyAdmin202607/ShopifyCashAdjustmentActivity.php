@@ -3,11 +3,11 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyGiftCard;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyPointOfSaleDevicePaymentSession;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCashManagementReasonCodeHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
-use Carbon\Carbon;
 
 /**
  * A cash adjustment activity.
@@ -15,6 +15,7 @@ use Carbon\Carbon;
 class ShopifyCashAdjustmentActivity implements ShopifyCashActivity
 {
     protected $cash;
+    protected $createdAt;
     protected $giftCard;
     protected $note;
     protected $paymentSession;
@@ -32,6 +33,17 @@ class ShopifyCashAdjustmentActivity implements ShopifyCashActivity
     public function getCash(): ?ShopifyMoneyV2
     {
         return $this->cash;
+    }
+
+    
+    /**
+     * The date and time when the ledger entry of the activity was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -121,6 +133,9 @@ class ShopifyCashAdjustmentActivity implements ShopifyCashActivity
             if (isset($data['cash']) && $data['cash'] !== null) {
                 $instance->cash = ShopifyMoneyV2::fromArray($data['cash']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['giftCard']) && $data['giftCard'] !== null) {
                 $instance->giftCard = ShopifyGiftCard::fromArray($data['giftCard']);
             }
@@ -167,6 +182,9 @@ class ShopifyCashAdjustmentActivity implements ShopifyCashActivity
             $data = [];
             if ($this->cash !== null) {
                 $data['cash'] = $this->cash->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->giftCard !== null) {
                 $data['giftCard'] = $this->giftCard->asArray();

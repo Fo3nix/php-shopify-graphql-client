@@ -14,6 +14,16 @@ class ShopifyPaymentMandateResourceQueryObject extends QueryObject
     const OBJECT_NAME = "PaymentMandateResource";
 
     /**
+     * The date and time when the payment mandate was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The unique ID of the payment mandate. Matches the corresponding `CustomerPaymentMethod.id` token, so partners can identify which payment method to use for a given mandate scope (e.g., SUBSCRIPTIONS).
      */
     public function selectId(): static

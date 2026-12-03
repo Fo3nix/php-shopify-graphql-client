@@ -2,12 +2,15 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
+
 /**
  * System reason code.
  */
 class ShopifyCashManagementSystemReasonCode implements ShopifyNode
 {
     protected $code;
+    protected $createdAt;
     protected $id;
 
     
@@ -19,6 +22,17 @@ class ShopifyCashManagementSystemReasonCode implements ShopifyNode
     public function getCode(): ?string
     {
         return $this->code;
+    }
+
+    
+    /**
+     * The date and time when the reason code was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -41,6 +55,9 @@ class ShopifyCashManagementSystemReasonCode implements ShopifyNode
             $instance = new self();
             if (isset($data['code']) && $data['code'] !== null) {
                 $instance->code = $data['code'];
+            }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
             }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
@@ -70,6 +87,9 @@ class ShopifyCashManagementSystemReasonCode implements ShopifyNode
             $data = [];
             if ($this->code !== null) {
                 $data['code'] = $this->code;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

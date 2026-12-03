@@ -86,6 +86,16 @@ class ShopifyAppInstallationQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the app installation was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Credits that can be used towards future app purchases.
      */
     public function selectCredits(?ShopifyAppInstallationCreditsArgumentsObject $argsObject = null): ShopifyAppCreditConnectionQueryObject

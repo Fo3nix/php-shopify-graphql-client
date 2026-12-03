@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCurrencySetting;
 
 /**
@@ -10,6 +11,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCurrencySetting;
 class ShopifyMarketRegionCountry implements ShopifyMarketRegion, ShopifyNode
 {
     protected $code;
+    protected $createdAt;
     protected $currency;
     protected $id;
     protected $name;
@@ -23,6 +25,17 @@ class ShopifyMarketRegionCountry implements ShopifyMarketRegion, ShopifyNode
     public function getCode(): ?string
     {
         return $this->code;
+    }
+
+    
+    /**
+     * The date and time when the region was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -68,6 +81,9 @@ class ShopifyMarketRegionCountry implements ShopifyMarketRegion, ShopifyNode
             if (isset($data['code']) && $data['code'] !== null) {
                 $instance->code = $data['code'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['currency']) && $data['currency'] !== null) {
                 $instance->currency = ShopifyCurrencySetting::fromArray($data['currency']);
             }
@@ -102,6 +118,9 @@ class ShopifyMarketRegionCountry implements ShopifyMarketRegion, ShopifyNode
             $data = [];
             if ($this->code !== null) {
                 $data['code'] = $this->code;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->currency !== null) {
                 $data['currency'] = $this->currency->asArray();

@@ -3,10 +3,10 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyPointOfSaleDevicePaymentSession;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyCashManagementReasonCodeHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyStaffMember;
-use Carbon\Carbon;
 
 /**
  * A cash count activity.
@@ -17,6 +17,7 @@ class ShopifyCashCountActivity implements ShopifyCashActivity
     protected $cashCounted;
     protected $cashDiscrepancy;
     protected $cashExpected;
+    protected $createdAt;
     protected $note;
     protected $paymentSession;
     protected $reasonCode;
@@ -66,6 +67,17 @@ class ShopifyCashCountActivity implements ShopifyCashActivity
     public function getCashExpected(): ?ShopifyMoneyV2
     {
         return $this->cashExpected;
+    }
+
+    
+    /**
+     * The date and time when the ledger entry of the activity was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -153,6 +165,9 @@ class ShopifyCashCountActivity implements ShopifyCashActivity
             if (isset($data['cashExpected']) && $data['cashExpected'] !== null) {
                 $instance->cashExpected = ShopifyMoneyV2::fromArray($data['cashExpected']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['note']) && $data['note'] !== null) {
                 $instance->note = $data['note'];
             }
@@ -205,6 +220,9 @@ class ShopifyCashCountActivity implements ShopifyCashActivity
             }
             if ($this->cashExpected !== null) {
                 $data['cashExpected'] = $this->cashExpected->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->note !== null) {
                 $data['note'] = $this->note;

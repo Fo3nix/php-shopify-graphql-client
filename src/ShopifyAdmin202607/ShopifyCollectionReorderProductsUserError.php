@@ -3,7 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 /**
- * Errors related to order customer removal.
+ * An error that happens when `collectionReorderProducts` can't reorder the products of a collection.
  */
 class ShopifyCollectionReorderProductsUserError implements ShopifyDisplayableError
 {

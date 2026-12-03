@@ -3,10 +3,10 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202607;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMoneyV2;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyGiftCard;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202607\ShopifyMetafieldConnection;
-use Carbon\Carbon;
 
 /**
  * Interface for a gift card transaction.
@@ -20,6 +20,14 @@ interface ShopifyGiftCardTransaction extends ShopifyHasMetafields
      * @return ShopifyMoneyV2
      */
     public function getAmount(): ?ShopifyMoneyV2;
+
+    
+    /**
+     * The date and time when the gift card transaction was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon;
 
     
     /**
