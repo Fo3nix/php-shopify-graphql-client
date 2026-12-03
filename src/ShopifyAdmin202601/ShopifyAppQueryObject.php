@@ -72,6 +72,16 @@ class ShopifyAppQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the app was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Description of the app.
      */
     public function selectDescription(): static

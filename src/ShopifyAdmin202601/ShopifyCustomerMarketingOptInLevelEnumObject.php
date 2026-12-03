@@ -19,7 +19,7 @@ class ShopifyCustomerMarketingOptInLevelEnumObject extends EnumObject
     const SINGLE_OPT_IN = "SINGLE_OPT_IN";
     /**
      * After providing their information, the customer receives a confirmation and is required to
-     * perform a intermediate step before receiving marketing information.
+     * perform an intermediate step before receiving marketing information.
      */
     const CONFIRMED_OPT_IN = "CONFIRMED_OPT_IN";
     /**

@@ -18,6 +18,16 @@ class ShopifyDiscountNodeQueryObject extends QueryObject
     const OBJECT_NAME = "DiscountNode";
 
     /**
+     * The date and time when the discount was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A discount that's applied at checkout or on cart.
      *
      *

@@ -79,6 +79,16 @@ class ShopifyShopifyPaymentsBalanceTransactionQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the balance transaction was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The fee amount contributing to the balance transaction.
      */
     public function selectFee(?ShopifyShopifyPaymentsBalanceTransactionFeeArgumentsObject $argsObject = null): ShopifyMoneyV2QueryObject

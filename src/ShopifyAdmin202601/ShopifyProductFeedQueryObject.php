@@ -22,6 +22,16 @@ class ShopifyProductFeedQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the product feed was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

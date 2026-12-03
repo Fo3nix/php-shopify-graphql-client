@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * Tracks the balance in a cash drawer for a point of sale device over the course of a shift.
+ * Tracks the balance in a cash drawer for a point of sale device over the course of a shift. Data is returned only if the session's location has a POS Pro subscription.
  */
 class ShopifyCashTrackingSessionQueryObject extends QueryObject
 {
@@ -93,6 +93,16 @@ class ShopifyCashTrackingSessionQueryObject extends QueryObject
     public function selectClosingTime(): static
     {
         $this->selectField("closingTime");
+
+        return $this;
+    }
+
+    /**
+     * The date and time when the cash tracking session was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
 
         return $this;
     }

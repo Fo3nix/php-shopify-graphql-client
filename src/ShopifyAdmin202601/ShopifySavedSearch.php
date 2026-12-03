@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySearchFilter;
 
 /**
@@ -11,12 +12,24 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySearchFilter;
  */
 class ShopifySavedSearch implements ShopifyLegacyInteroperability, ShopifyNode
 {
+    protected $createdAt;
     protected $filters;
     protected $id;
     protected $legacyResourceId;
     protected $name;
     protected $resourceType;
     protected $searchTerms;
+
+    
+    /**
+     * The date and time when the saved search was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -91,6 +104,9 @@ class ShopifySavedSearch implements ShopifyLegacyInteroperability, ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['filters']) && $data['filters'] !== null) {
                 $instance->filters = array_map(function($item) { return ShopifySearchFilter::fromArray($item); }, $data['filters']);
             }
@@ -132,6 +148,9 @@ class ShopifySavedSearch implements ShopifyLegacyInteroperability, ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->filters !== null) {
                 $data['filters'] = array_map(function($item) { return $item->asArray(); }, $this->filters);
             }

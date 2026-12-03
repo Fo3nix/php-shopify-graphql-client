@@ -2,6 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
+
 /**
  * The Apple mobile platform application.
  */
@@ -10,6 +12,7 @@ class ShopifyAppleApplication
     protected $appClipApplicationId;
     protected $appClipsEnabled;
     protected $appId;
+    protected $createdAt;
     protected $id;
     protected $sharedWebCredentialsEnabled;
     protected $universalLinksEnabled;
@@ -45,6 +48,17 @@ class ShopifyAppleApplication
     public function getAppId(): ?string
     {
         return $this->appId;
+    }
+
+    
+    /**
+     * The date and time when the mobile platform application was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -96,6 +110,9 @@ class ShopifyAppleApplication
             if (isset($data['appId']) && $data['appId'] !== null) {
                 $instance->appId = $data['appId'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -136,6 +153,9 @@ class ShopifyAppleApplication
             }
             if ($this->appId !== null) {
                 $data['appId'] = $this->appId;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

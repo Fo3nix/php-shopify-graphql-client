@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySubscriptionContract;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMoneyV2;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyAttribute;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySubscriptionDiscountAllocation;
@@ -19,6 +20,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyImage;
 class ShopifySubscriptionLine
 {
     protected $concatenatedOriginContract;
+    protected $createdAt;
     protected $currentPrice;
     protected $customAttributes;
     protected $discountAllocations;
@@ -46,6 +48,17 @@ class ShopifySubscriptionLine
     public function getConcatenatedOriginContract(): ?ShopifySubscriptionContract
     {
         return $this->concatenatedOriginContract;
+    }
+
+    
+    /**
+     * The date and time when the subscription line was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -259,6 +272,9 @@ class ShopifySubscriptionLine
             if (isset($data['concatenatedOriginContract']) && $data['concatenatedOriginContract'] !== null) {
                 $instance->concatenatedOriginContract = ShopifySubscriptionContract::fromArray($data['concatenatedOriginContract']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['currentPrice']) && $data['currentPrice'] !== null) {
                 $instance->currentPrice = ShopifyMoneyV2::fromArray($data['currentPrice']);
             }
@@ -335,6 +351,9 @@ class ShopifySubscriptionLine
             $data = [];
             if ($this->concatenatedOriginContract !== null) {
                 $data['concatenatedOriginContract'] = $this->concatenatedOriginContract->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->currentPrice !== null) {
                 $data['currentPrice'] = $this->currentPrice->asArray();

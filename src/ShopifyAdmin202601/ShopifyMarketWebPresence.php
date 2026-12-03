@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyShopLocale;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyDomain;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMarket;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMarketConnection;
@@ -25,6 +26,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMarketWebPresenceRootUrl;
 class ShopifyMarketWebPresence implements ShopifyNode
 {
     protected $alternateLocales;
+    protected $createdAt;
     protected $defaultLocale;
     protected $domain;
     protected $id;
@@ -45,6 +47,17 @@ class ShopifyMarketWebPresence implements ShopifyNode
     public function getAlternateLocales(): ?array
     {
         return $this->alternateLocales;
+    }
+
+    
+    /**
+     * The date and time when the web presence was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -137,6 +150,9 @@ class ShopifyMarketWebPresence implements ShopifyNode
             if (isset($data['alternateLocales']) && $data['alternateLocales'] !== null) {
                 $instance->alternateLocales = array_map(function($item) { return ShopifyShopLocale::fromArray($item); }, $data['alternateLocales']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['defaultLocale']) && $data['defaultLocale'] !== null) {
                 $instance->defaultLocale = ShopifyShopLocale::fromArray($data['defaultLocale']);
             }
@@ -183,6 +199,9 @@ class ShopifyMarketWebPresence implements ShopifyNode
             $data = [];
             if ($this->alternateLocales !== null) {
                 $data['alternateLocales'] = array_map(function($item) { return $item->asArray(); }, $this->alternateLocales);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->defaultLocale !== null) {
                 $data['defaultLocale'] = $this->defaultLocale->asArray();

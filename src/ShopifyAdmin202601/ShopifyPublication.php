@@ -7,6 +7,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyCatalogHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyCatalog;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyResourcePublicationConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyCollectionConnection;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyProductConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyCount;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyPublicationOperationHydrator;
@@ -25,6 +26,7 @@ class ShopifyPublication implements ShopifyNode
     protected $catalog;
     protected $collectionPublicationsV3;
     protected $collections;
+    protected $createdAt;
     protected $hasCollection;
     protected $id;
     protected $includedProducts;
@@ -88,6 +90,17 @@ class ShopifyPublication implements ShopifyNode
     public function getCollections(): ?ShopifyCollectionConnection
     {
         return $this->collections;
+    }
+
+    
+    /**
+     * The date and time when the publication was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -211,6 +224,9 @@ class ShopifyPublication implements ShopifyNode
             if (isset($data['collections']) && $data['collections'] !== null) {
                 $instance->collections = ShopifyCollectionConnection::fromArray($data['collections']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['hasCollection']) && $data['hasCollection'] !== null) {
                 $instance->hasCollection = $data['hasCollection'];
             }
@@ -275,6 +291,9 @@ class ShopifyPublication implements ShopifyNode
             }
             if ($this->collections !== null) {
                 $data['collections'] = $this->collections->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->hasCollection !== null) {
                 $data['hasCollection'] = $this->hasCollection;

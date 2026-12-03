@@ -106,7 +106,7 @@ class ShopifyDraftOrderQueryObject extends QueryObject
 
     /**
      * The date and time when the draft order was converted to a new order,
-     * and had it's status changed to **Completed**.
+     * and had its status changed to **Completed**.
      */
     public function selectCompletedAt(): static
     {

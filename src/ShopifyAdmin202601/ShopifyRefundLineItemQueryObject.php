@@ -14,6 +14,16 @@ class ShopifyRefundLineItemQueryObject extends QueryObject
     const OBJECT_NAME = "RefundLineItem";
 
     /**
+     * The date and time when the refund line item was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

@@ -48,7 +48,7 @@ class ShopifyPriceListCreateInputInputObject extends InputObject
     }
 
     /**
-     * The ID of the catalog to associate with this price list.If the catalog was already associated with another price list then it will be unlinked.
+     * The ID of the catalog to associate with this price list. If the catalog was already associated with another price list then it will be unlinked.
      */
     public function setCatalogId($catalogId): static
     {

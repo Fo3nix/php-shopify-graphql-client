@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySubscriptionDiscountEntitledLines;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySubscriptionDiscountValueHydrator;
 
@@ -10,6 +11,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifySubscriptionDiscountValueHyd
  */
 class ShopifySubscriptionManualDiscount
 {
+    protected $createdAt;
     protected $entitledLines;
     protected $id;
     protected $recurringCycleLimit;
@@ -19,6 +21,17 @@ class ShopifySubscriptionManualDiscount
     protected $type;
     protected $usageCount;
     protected $value;
+
+    
+    /**
+     * The date and time when the subscription discount was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -126,6 +139,9 @@ class ShopifySubscriptionManualDiscount
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['entitledLines']) && $data['entitledLines'] !== null) {
                 $instance->entitledLines = ShopifySubscriptionDiscountEntitledLines::fromArray($data['entitledLines']);
             }
@@ -176,6 +192,9 @@ class ShopifySubscriptionManualDiscount
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->entitledLines !== null) {
                 $data['entitledLines'] = $this->entitledLines->asArray();
             }

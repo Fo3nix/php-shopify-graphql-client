@@ -14,6 +14,16 @@ class ShopifyFulfillmentOrderLineItemQueryObject extends QueryObject
     const OBJECT_NAME = "FulfillmentOrderLineItem";
 
     /**
+     * The date and time when the fulfillment order line item was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The financial summary for the Fulfillment Order's Line Items.
      */
     public function selectFinancialSummaries(?ShopifyFulfillmentOrderLineItemFinancialSummariesArgumentsObject $argsObject = null): ShopifyFulfillmentOrderLineItemFinancialSummaryQueryObject

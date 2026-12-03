@@ -26,6 +26,16 @@ class ShopifyCustomerSegmentMemberQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the member's customer record was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The member's default address.
      */
     public function selectDefaultAddress(?ShopifyCustomerSegmentMemberDefaultAddressArgumentsObject $argsObject = null): ShopifyMailingAddressQueryObject
@@ -68,7 +78,7 @@ class ShopifyCustomerSegmentMemberQueryObject extends QueryObject
     }
 
     /**
-     * The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used.
+     * The full name of the member, which is based on the values of the `first_name` and `last_name` fields. If the member's first name and last name aren't available, then the customer's email address is used. If the customer's email address isn't available, then the customer's phone number is used. An app that isn't approved to read the customer's email address or phone number gets the member's ID instead of that fallback.
      */
     public function selectDisplayName(): static
     {

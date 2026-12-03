@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMoneyBag;
+use Carbon\Carbon;
 
 /**
  * An order adjustment accounts for the difference between a calculated and actual refund amount.
@@ -10,6 +11,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMoneyBag;
 class ShopifyOrderAdjustment implements ShopifyNode
 {
     protected $amountSet;
+    protected $createdAt;
     protected $id;
     protected $reason;
     protected $taxAmountSet;
@@ -23,6 +25,17 @@ class ShopifyOrderAdjustment implements ShopifyNode
     public function getAmountSet(): ?ShopifyMoneyBag
     {
         return $this->amountSet;
+    }
+
+    
+    /**
+     * The date and time when the order adjustment was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -68,6 +81,9 @@ class ShopifyOrderAdjustment implements ShopifyNode
             if (isset($data['amountSet']) && $data['amountSet'] !== null) {
                 $instance->amountSet = ShopifyMoneyBag::fromArray($data['amountSet']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -102,6 +118,9 @@ class ShopifyOrderAdjustment implements ShopifyNode
             $data = [];
             if ($this->amountSet !== null) {
                 $data['amountSet'] = $this->amountSet->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

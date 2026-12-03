@@ -2,12 +2,15 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
+
 /**
  * An app extension page for the customer account navigation menu.
  */
 class ShopifyCustomerAccountAppExtensionPage implements ShopifyCustomerAccountPage, ShopifyNavigable, ShopifyNode
 {
     protected $appExtensionUuid;
+    protected $createdAt;
     protected $defaultCursor;
     protected $handle;
     protected $id;
@@ -22,6 +25,17 @@ class ShopifyCustomerAccountAppExtensionPage implements ShopifyCustomerAccountPa
     public function getAppExtensionUuid(): ?string
     {
         return $this->appExtensionUuid;
+    }
+
+    
+    /**
+     * The date and time when the customer account page was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -78,6 +92,9 @@ class ShopifyCustomerAccountAppExtensionPage implements ShopifyCustomerAccountPa
             if (isset($data['appExtensionUuid']) && $data['appExtensionUuid'] !== null) {
                 $instance->appExtensionUuid = $data['appExtensionUuid'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['defaultCursor']) && $data['defaultCursor'] !== null) {
                 $instance->defaultCursor = $data['defaultCursor'];
             }
@@ -115,6 +132,9 @@ class ShopifyCustomerAccountAppExtensionPage implements ShopifyCustomerAccountPa
             $data = [];
             if ($this->appExtensionUuid !== null) {
                 $data['appExtensionUuid'] = $this->appExtensionUuid;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->defaultCursor !== null) {
                 $data['defaultCursor'] = $this->defaultCursor;

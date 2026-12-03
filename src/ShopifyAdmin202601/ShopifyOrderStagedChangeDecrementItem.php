@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyLineItem;
 
 /**
- * An removal of items from an existing line item on the order.
+ * A removal of items from an existing line item on the order.
  */
 class ShopifyOrderStagedChangeDecrementItem
 {

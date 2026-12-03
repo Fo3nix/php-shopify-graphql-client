@@ -16,6 +16,16 @@ class ShopifyReturnableFulfillmentQueryObject extends QueryObject
     const OBJECT_NAME = "ReturnableFulfillment";
 
     /**
+     * The date and time when the fulfillment that the returnable fulfillment refers to was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The fulfillment that the returnable fulfillment refers to.
      */
     public function selectFulfillment(?ShopifyReturnableFulfillmentFulfillmentArgumentsObject $argsObject = null): ShopifyFulfillmentQueryObject

@@ -26,6 +26,16 @@ class ShopifyCalculatedLineItemQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the line item was created. For a line item that the edit adds, the date and time when the edit staged it.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A list of attributes that represent custom features or special requests.
      */
     public function selectCustomAttributes(?ShopifyCalculatedLineItemCustomAttributesArgumentsObject $argsObject = null): ShopifyAttributeQueryObject

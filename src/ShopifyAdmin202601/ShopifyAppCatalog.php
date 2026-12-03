@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyAppConnection;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyResourceOperationHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyResourceOperation;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyPriceList;
@@ -14,6 +15,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyPublication;
 class ShopifyAppCatalog implements ShopifyCatalog, ShopifyNode
 {
     protected $apps;
+    protected $createdAt;
     protected $id;
     protected $operations;
     protected $priceList;
@@ -30,6 +32,17 @@ class ShopifyAppCatalog implements ShopifyCatalog, ShopifyNode
     public function getApps(): ?ShopifyAppConnection
     {
         return $this->apps;
+    }
+
+    
+    /**
+     * The date and time when the catalog was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -108,6 +121,9 @@ class ShopifyAppCatalog implements ShopifyCatalog, ShopifyNode
             if (isset($data['apps']) && $data['apps'] !== null) {
                 $instance->apps = ShopifyAppConnection::fromArray($data['apps']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -151,6 +167,9 @@ class ShopifyAppCatalog implements ShopifyCatalog, ShopifyNode
             $data = [];
             if ($this->apps !== null) {
                 $data['apps'] = $this->apps->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

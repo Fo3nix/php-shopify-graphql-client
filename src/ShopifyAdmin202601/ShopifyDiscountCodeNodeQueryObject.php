@@ -29,6 +29,16 @@ class ShopifyDiscountCodeNodeQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the code discount was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The paginated list of events associated with the host subject.
      */
     public function selectEvents(?ShopifyDiscountCodeNodeEventsArgumentsObject $argsObject = null): ShopifyEventConnectionQueryObject

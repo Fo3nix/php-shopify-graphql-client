@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyDeliveryPromiseParticipantOwnerHydrator;
 
 /**
@@ -9,9 +10,21 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyDeliveryPromiseParticipantOw
  */
 class ShopifyDeliveryPromiseParticipant implements ShopifyNode
 {
+    protected $createdAt;
     protected $id;
     protected $owner;
     protected $ownerType;
+
+    
+    /**
+     * The date and time when the promise participant was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -53,6 +66,9 @@ class ShopifyDeliveryPromiseParticipant implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -85,6 +101,9 @@ class ShopifyDeliveryPromiseParticipant implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->id !== null) {
                 $data['id'] = $this->id;
             }

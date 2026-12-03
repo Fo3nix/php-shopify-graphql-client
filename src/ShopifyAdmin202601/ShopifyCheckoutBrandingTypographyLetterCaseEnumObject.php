@@ -10,7 +10,7 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyCheckoutBrandingTypographyLetterCaseEnumObject extends EnumObject
 {
     /**
-     * All letters are is lower case.
+     * All letters are lower case.
      */
     const LOWER = "LOWER";
     /**

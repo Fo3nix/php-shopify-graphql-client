@@ -5,6 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyDraftOrderAppliedDiscount;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMoneyBag;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyDraftOrderLineItem;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyAttribute;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyTypedAttribute;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyFulfillmentService;
@@ -26,6 +27,7 @@ class ShopifyDraftOrderLineItem implements ShopifyNode
     protected $approximateDiscountedUnitPriceSet;
     protected $bundleComponents;
     protected $components;
+    protected $createdAt;
     protected $custom;
     protected $customAttributes;
     protected $customAttributesV2;
@@ -104,6 +106,17 @@ class ShopifyDraftOrderLineItem implements ShopifyNode
     public function getComponents(): ?array
     {
         return $this->components;
+    }
+
+    
+    /**
+     * The date and time when the draft order line item was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -495,6 +508,9 @@ class ShopifyDraftOrderLineItem implements ShopifyNode
             if (isset($data['components']) && $data['components'] !== null) {
                 $instance->components = array_map(function($item) { return ShopifyDraftOrderLineItem::fromArray($item); }, $data['components']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['custom']) && $data['custom'] !== null) {
                 $instance->custom = $data['custom'];
             }
@@ -628,6 +644,9 @@ class ShopifyDraftOrderLineItem implements ShopifyNode
             }
             if ($this->components !== null) {
                 $data['components'] = array_map(function($item) { return $item->asArray(); }, $this->components);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->custom !== null) {
                 $data['custom'] = $this->custom;

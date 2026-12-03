@@ -22,6 +22,16 @@ class ShopifyShippingLineSaleQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the sale was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The unique ID for the sale.
      */
     public function selectId(): static

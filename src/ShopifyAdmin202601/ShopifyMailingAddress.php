@@ -2,6 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
+
 /**
  * A physical mailing address. For example, a [`Customer`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer)'s default address and an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order)'s billing address are both mailing addresses. Stores standard address components, customer name information, and company details.
  *
@@ -17,6 +19,7 @@ class ShopifyMailingAddress implements ShopifyNode
     protected $country;
     protected $countryCode;
     protected $countryCodeV2;
+    protected $createdAt;
     protected $firstName;
     protected $formatted;
     protected $formattedArea;
@@ -122,6 +125,17 @@ class ShopifyMailingAddress implements ShopifyNode
     public function getCountryCodeV2(): ?string
     {
         return $this->countryCodeV2;
+    }
+
+    
+    /**
+     * The date and time when the customer address was created. Null for an address that isn't a saved customer address, such as an order's or a shipping label's address, and for a customer address with no recorded creation time.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -312,6 +326,9 @@ class ShopifyMailingAddress implements ShopifyNode
             if (isset($data['countryCodeV2']) && $data['countryCodeV2'] !== null) {
                 $instance->countryCodeV2 = $data['countryCodeV2'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['firstName']) && $data['firstName'] !== null) {
                 $instance->firstName = $data['firstName'];
             }
@@ -400,6 +417,9 @@ class ShopifyMailingAddress implements ShopifyNode
             }
             if ($this->countryCodeV2 !== null) {
                 $data['countryCodeV2'] = $this->countryCodeV2;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->firstName !== null) {
                 $data['firstName'] = $this->firstName;

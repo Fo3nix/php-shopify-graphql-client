@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 use GraphQL\SchemaObject\InputObject;
 
 /**
- * The input fields required to create or update an checkout charge value.
+ * The input fields required to create or update a checkout charge value.
  */
 class ShopifySellingPlanCheckoutChargeValueInputInputObject extends InputObject
 {
@@ -23,7 +23,7 @@ class ShopifySellingPlanCheckoutChargeValueInputInputObject extends InputObject
     }
 
     /**
-     * The fixed value for an checkout charge.
+     * The fixed value for a checkout charge.
      */
     public function setFixedValue($fixedValue): static
     {
