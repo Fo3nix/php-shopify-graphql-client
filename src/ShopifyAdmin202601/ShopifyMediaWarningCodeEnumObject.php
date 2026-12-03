@@ -18,7 +18,7 @@ class ShopifyMediaWarningCodeEnumObject extends EnumObject
      */
     const MODEL_LARGE_PHYSICAL_SIZE = "MODEL_LARGE_PHYSICAL_SIZE";
     /**
-     * The thumbnail failed to regenerate.Try applying the changes again to regenerate the thumbnail.
+     * The thumbnail failed to regenerate. Try applying the changes again to regenerate the thumbnail.
      */
     const MODEL_PREVIEW_IMAGE_FAIL = "MODEL_PREVIEW_IMAGE_FAIL";
 }

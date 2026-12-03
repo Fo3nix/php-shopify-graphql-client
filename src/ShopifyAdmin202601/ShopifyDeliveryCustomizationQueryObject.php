@@ -12,6 +12,16 @@ class ShopifyDeliveryCustomizationQueryObject extends QueryObject
     const OBJECT_NAME = "DeliveryCustomization";
 
     /**
+     * The date and time when the delivery customization was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The enabled status of the delivery customization.
      */
     public function selectEnabled(): static

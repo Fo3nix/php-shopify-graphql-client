@@ -41,6 +41,16 @@ class ShopifyFulfillmentOrderLocationForMoveQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the location that the fulfillment order can move to was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The location being considered as the fulfillment order's new assigned location.
      */
     public function selectLocation(?ShopifyFulfillmentOrderLocationForMoveLocationArgumentsObject $argsObject = null): ShopifyLocationQueryObject

@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyFulfillmentOrderLineItemConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyCount;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyLocation;
 
 /**
@@ -13,6 +14,7 @@ class ShopifyFulfillmentOrderLocationForMove
 {
     protected $availableLineItems;
     protected $availableLineItemsCount;
+    protected $createdAt;
     protected $location;
     protected $message;
     protected $movable;
@@ -40,6 +42,17 @@ class ShopifyFulfillmentOrderLocationForMove
     public function getAvailableLineItemsCount(): ?ShopifyCount
     {
         return $this->availableLineItemsCount;
+    }
+
+    
+    /**
+     * The date and time when the location that the fulfillment order can move to was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -112,6 +125,9 @@ class ShopifyFulfillmentOrderLocationForMove
             if (isset($data['availableLineItemsCount']) && $data['availableLineItemsCount'] !== null) {
                 $instance->availableLineItemsCount = ShopifyCount::fromArray($data['availableLineItemsCount']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['location']) && $data['location'] !== null) {
                 $instance->location = ShopifyLocation::fromArray($data['location']);
             }
@@ -155,6 +171,9 @@ class ShopifyFulfillmentOrderLocationForMove
             }
             if ($this->availableLineItemsCount !== null) {
                 $data['availableLineItemsCount'] = $this->availableLineItemsCount->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->location !== null) {
                 $data['location'] = $this->location->asArray();

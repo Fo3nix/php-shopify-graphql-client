@@ -13,6 +13,7 @@ class ShopifyMarketingEvent implements ShopifyLegacyInteroperability, ShopifyNod
     protected $app;
     protected $channel;
     protected $channelHandle;
+    protected $createdAt;
     protected $description;
     protected $endedAt;
     protected $id;
@@ -61,6 +62,17 @@ class ShopifyMarketingEvent implements ShopifyLegacyInteroperability, ShopifyNod
     public function getChannelHandle(): ?string
     {
         return $this->channelHandle;
+    }
+
+    
+    /**
+     * The date and time when the marketing event was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -259,6 +271,9 @@ class ShopifyMarketingEvent implements ShopifyLegacyInteroperability, ShopifyNod
             if (isset($data['channelHandle']) && $data['channelHandle'] !== null) {
                 $instance->channelHandle = $data['channelHandle'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -338,6 +353,9 @@ class ShopifyMarketingEvent implements ShopifyLegacyInteroperability, ShopifyNod
             }
             if ($this->channelHandle !== null) {
                 $data['channelHandle'] = $this->channelHandle;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

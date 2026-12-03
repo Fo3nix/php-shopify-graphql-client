@@ -2,14 +2,28 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
+
 /**
  * Represents a draft order tag.
  */
 class ShopifyDraftOrderTag implements ShopifyNode
 {
+    protected $createdAt;
     protected $handle;
     protected $id;
     protected $title;
+
+    
+    /**
+     * The date and time when the draft order tag was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -51,6 +65,9 @@ class ShopifyDraftOrderTag implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['handle']) && $data['handle'] !== null) {
                 $instance->handle = $data['handle'];
             }
@@ -83,6 +100,9 @@ class ShopifyDraftOrderTag implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->handle !== null) {
                 $data['handle'] = $this->handle;
             }

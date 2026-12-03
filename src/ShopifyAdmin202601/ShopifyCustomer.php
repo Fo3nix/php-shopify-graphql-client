@@ -200,6 +200,7 @@ class ShopifyCustomer implements ShopifyCommentEventSubject, ShopifyHasEvents, S
     /**
      * The full name of the customer, based on the values for first_name and last_name. If the first_name and
      * last_name are not available, then this falls back to the customer's email address, and if that is not available, the customer's phone number.
+     * An app that isn't approved to read the customer's email address or phone number gets the customer's ID instead of that fallback.
      *
      * @return string
      */

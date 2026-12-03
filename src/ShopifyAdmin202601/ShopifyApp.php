@@ -4,6 +4,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyAccessScope;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyImage;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyFailedRequirement;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyAppFeedback;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyAppInstallation;
@@ -21,6 +22,7 @@ class ShopifyApp implements ShopifyNode
     protected $appStoreDeveloperUrl;
     protected $availableAccessScopes;
     protected $banner;
+    protected $createdAt;
     protected $description;
     protected $developerName;
     protected $developerType;
@@ -105,6 +107,17 @@ class ShopifyApp implements ShopifyNode
     public function getBanner(): ?ShopifyImage
     {
         return $this->banner;
+    }
+
+    
+    /**
+     * The date and time when the app was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -461,6 +474,9 @@ class ShopifyApp implements ShopifyNode
             if (isset($data['banner']) && $data['banner'] !== null) {
                 $instance->banner = ShopifyImage::fromArray($data['banner']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -588,6 +604,9 @@ class ShopifyApp implements ShopifyNode
             }
             if ($this->banner !== null) {
                 $data['banner'] = $this->banner->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

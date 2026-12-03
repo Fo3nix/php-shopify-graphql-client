@@ -12,6 +12,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyInventoryShipmentTracking;
  */
 class ShopifyInventoryShipment implements ShopifyNode
 {
+    protected $createdAt;
     protected $dateCreated;
     protected $dateReceived;
     protected $dateShipped;
@@ -25,6 +26,17 @@ class ShopifyInventoryShipment implements ShopifyNode
     protected $totalReceivedQuantity;
     protected $totalRejectedQuantity;
     protected $tracking;
+
+    
+    /**
+     * The date and time when the inventory shipment was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -176,6 +188,9 @@ class ShopifyInventoryShipment implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['dateCreated']) && $data['dateCreated'] !== null) {
                 $instance->dateCreated = new Carbon($data['dateCreated']);
             }
@@ -238,6 +253,9 @@ class ShopifyInventoryShipment implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->dateCreated !== null) {
                 $data['dateCreated'] = $this->dateCreated->toIso8601String();
             }

@@ -10,21 +10,21 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyInventoryTransferDuplicateUserErrorCodeEnumObject extends EnumObject
 {
     /**
-     * The transfer was not found.
-     */
-    const TRANSFER_NOT_FOUND = "TRANSFER_NOT_FOUND";
-    /**
      * This request is currently in progress, please try again.
      */
     const IDEMPOTENCY_CONCURRENT_REQUEST = "IDEMPOTENCY_CONCURRENT_REQUEST";
+    /**
+     * The same idempotency key cannot be used with different operation parameters.
+     */
+    const IDEMPOTENCY_KEY_PARAMETER_MISMATCH = "IDEMPOTENCY_KEY_PARAMETER_MISMATCH";
     /**
      * A previous request with this idempotency key failed. Retry with a new idempotency key.
      */
     const IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED = "IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED";
     /**
-     * The same idempotency key cannot be used with different operation parameters.
+     * The transfer was not found.
      */
-    const IDEMPOTENCY_KEY_PARAMETER_MISMATCH = "IDEMPOTENCY_KEY_PARAMETER_MISMATCH";
+    const TRANSFER_NOT_FOUND = "TRANSFER_NOT_FOUND";
     /**
      * The quantity is invalid.
      */

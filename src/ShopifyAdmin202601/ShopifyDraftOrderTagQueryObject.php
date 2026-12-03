@@ -12,6 +12,16 @@ class ShopifyDraftOrderTagQueryObject extends QueryObject
     const OBJECT_NAME = "DraftOrderTag";
 
     /**
+     * The date and time when the draft order tag was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Handle of draft order tag.
      */
     public function selectHandle(): static

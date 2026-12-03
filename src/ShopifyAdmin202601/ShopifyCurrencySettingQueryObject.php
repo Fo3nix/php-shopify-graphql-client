@@ -12,6 +12,16 @@ class ShopifyCurrencySettingQueryObject extends QueryObject
     const OBJECT_NAME = "CurrencySetting";
 
     /**
+     * The date and time when the currency setting was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The currency's ISO code.
      */
     public function selectCurrencyCode(): static

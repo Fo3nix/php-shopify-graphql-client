@@ -48,6 +48,16 @@ class ShopifyMarketingEventQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the marketing event was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A human-readable description of the marketing event.
      */
     public function selectDescription(): static

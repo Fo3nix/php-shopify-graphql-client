@@ -12,6 +12,16 @@ class ShopifyInventoryShipmentQueryObject extends QueryObject
     const OBJECT_NAME = "InventoryShipment";
 
     /**
+     * The date and time when the inventory shipment was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The date the shipment was created in UTC.
      */
     public function selectDateCreated(): static

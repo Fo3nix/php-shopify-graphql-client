@@ -3,7 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 /**
- * The total number of pending orders on a shop if less then a maximum, or that maximum.
+ * The total number of pending orders on a shop if less than a maximum, or that maximum.
  * The atMax field indicates when this maximum has been reached.
  */
 class ShopifyLimitedPendingOrderCount

@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMetafieldConnection;
 
@@ -26,6 +27,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMetafieldConnection;
 class ShopifyCartTransform implements ShopifyHasMetafields, ShopifyNode
 {
     protected $blockOnFailure;
+    protected $createdAt;
     protected $functionId;
     protected $id;
     protected $metafield;
@@ -40,6 +42,17 @@ class ShopifyCartTransform implements ShopifyHasMetafields, ShopifyNode
     public function getBlockOnFailure(): ?bool
     {
         return $this->blockOnFailure;
+    }
+
+    
+    /**
+     * The date and time when the cart transform was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -99,6 +112,9 @@ class ShopifyCartTransform implements ShopifyHasMetafields, ShopifyNode
             if (isset($data['blockOnFailure']) && $data['blockOnFailure'] !== null) {
                 $instance->blockOnFailure = $data['blockOnFailure'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['functionId']) && $data['functionId'] !== null) {
                 $instance->functionId = $data['functionId'];
             }
@@ -136,6 +152,9 @@ class ShopifyCartTransform implements ShopifyHasMetafields, ShopifyNode
             $data = [];
             if ($this->blockOnFailure !== null) {
                 $data['blockOnFailure'] = $this->blockOnFailure;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->functionId !== null) {
                 $data['functionId'] = $this->functionId;

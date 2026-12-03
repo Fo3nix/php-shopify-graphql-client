@@ -742,23 +742,9 @@ class ShopifyRootMutationQueryObject extends MutationObject
     }
 
     /**
-     * Asynchronously reorders products within a specified collection. Instead of returning an updated collection, this mutation returns a job, which should be [polled](https://shopify.dev/api/admin-graphql/latest/queries/job). The [`Collection.sortOrder`](https://shopify.dev/api/admin-graphql/latest/objects/Collection#field-collection-sortorder) must be `MANUAL`.
+     * Asynchronously reorders the products of a manually sorted collection. Instead of returning an updated collection, this mutation returns a job, which should be [polled](https://shopify.dev/api/admin-graphql/latest/queries/job). The [`Collection.sortOrder`](https://shopify.dev/api/admin-graphql/latest/objects/Collection#field-collection-sortorder) must be `MANUAL`.
      *
-     * How to use this mutation:
-     * - Provide only the products that actually moved in the `moves` list; do not send the entire product list. For example: to move the product at index 1 to index N, send a single move for that product with `newPosition: N`.
-     * - Each move is applied sequentially in the order provided.
-     * - `newPosition` is a zero-based index within the collection at the moment the move is applied (after any prior moves in the list).
-     * - Products not included in `moves` keep their relative order, aside from any displacement caused by the moves.
-     * - If `newPosition` is greater than or equal to the number of products, the product is placed at the end.
-     *
-     * Example:
-     * - Initial order: [A, B, C, D, E] (indices 0..4)
-     * - Moves (applied in order):
-     *   - E -> newPosition: 1
-     *   - C -> newPosition: 4
-     * - Result: [A, E, B, D, C]
-     *
-     * Displaced products will have their position altered in a consistent manner with no gaps.
+     * Positions are zero-based indexes in the collection's list of products. Products that the request doesn't list keep their relative order, and the reorder leaves no gaps. The description of each argument that reorders products says how it places them.
      */
     public function selectCollectionReorderProducts(ShopifyRootMutationCollectionReorderProductsArgumentsObject $argsObject): ShopifyCollectionReorderProductsPayloadQueryObject
     {
@@ -2612,6 +2598,8 @@ class ShopifyRootMutationQueryObject extends MutationObject
      * > Note:
      * > When you create a draft order, you can't [reserve or hold inventory](https://shopify.dev/docs/apps/build/orders-fulfillment/inventory-management-apps#inventory-states) for the items in the order by default.
      * > However, you can reserve inventory using the [`reserveInventoryUntil`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/draftOrderCreate#arguments-input.fields.reserveInventoryUntil) input.
+     *
+     * A staff member needs the `apply_discounts_to_draft_orders` permission to add discounts.
      */
     public function selectDraftOrderCreate(ShopifyRootMutationDraftOrderCreateArgumentsObject $argsObject): ShopifyDraftOrderCreatePayloadQueryObject
     {
@@ -2693,6 +2681,8 @@ class ShopifyRootMutationQueryObject extends MutationObject
      * and the draft is updated before the checkout completes. This will not interfere with the checkout and order
      * creation, but if the link from draft to checkout is broken the draft will remain open even after the order is
      * created.
+     *
+     * A staff member needs the `apply_discounts_to_draft_orders` permission to add discounts.
      */
     public function selectDraftOrderUpdate(ShopifyRootMutationDraftOrderUpdateArgumentsObject $argsObject): ShopifyDraftOrderUpdatePayloadQueryObject
     {
@@ -3616,7 +3606,7 @@ class ShopifyRootMutationQueryObject extends MutationObject
      * > As of 2026-04, the idempotency key is required and must be provided using the `@idempotent` directive.
      * > For more information, see the [idempotency documentation](https://shopify.dev/docs/api/usage/idempotent-requests).
      *
-     * @deprecated Use `inventorySetQuantities` to set on_hand or available quantites instead.
+     * @deprecated Use `inventorySetQuantities` to set on_hand or available quantities instead.
      */
     public function selectInventorySetOnHandQuantities(ShopifyRootMutationInventorySetOnHandQuantitiesArgumentsObject $argsObject): ShopifyInventorySetOnHandQuantitiesPayloadQueryObject
     {
@@ -5068,7 +5058,7 @@ class ShopifyRootMutationQueryObject extends MutationObject
     }
 
     /**
-     * Updates a manual line level discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
+     * Updates a manual discount on the current order edit. If the order has an existing [write-off](https://help.shopify.com/manual/fulfillment/managing-orders/payments/waive-balance), mutations such as this one, which reduce the order total, can reduce the written-off amount automatically when the edit is committed and the order total before write-offs falls below the remaining written-off amount. For more information on how to use the GraphQL Admin API to edit an existing order, refer to [Edit existing orders](https://shopify.dev/apps/fulfillment/order-management-apps/order-editing).
      */
     public function selectOrderEditUpdateDiscount(ShopifyRootMutationOrderEditUpdateDiscountArgumentsObject $argsObject): ShopifyOrderEditUpdateDiscountPayloadQueryObject
     {
@@ -6044,12 +6034,10 @@ class ShopifyRootMutationQueryObject extends MutationObject
     }
 
     /**
-     * Updates a [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product)
-     * with attributes such as title, description, vendor, and media.
-     *
-     * The `productUpdate` mutation helps you modify many products at once, avoiding the tedious or time-consuming
-     * process of updating them one by one in the Shopify admin. Common examples including updating
-     * product details like status or tags.
+     * Updates one [product](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product),
+     * including attributes such as its title, description, vendor, status, tags, and media. To update many products,
+     * run `productUpdate` in a
+     * [bulk mutation operation](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/imports).
      *
      * The `productUpdate` mutation doesn't support updating
      * [product variants](https://shopify.dev/docs/api/admin-graphql/latest/objects/ProductVariant).
@@ -6065,7 +6053,7 @@ class ShopifyRootMutationQueryObject extends MutationObject
      * After updating a product, you can make additional changes using one of the following mutations:
      *
      * - [`productSet`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productSet):
-     * Used to perform multiple operations on products, such as creating or modifying product options and variants.
+     * Creates or updates a product's options, variants, and other data in one call.
      * - [`publishablePublish`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/publishablePublish):
      * Used to publish the product and make it available to customers, if the product is currently unpublished.
      *

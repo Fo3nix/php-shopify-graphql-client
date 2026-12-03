@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyDiscountAutomaticHydrator;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyEventConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMetafield;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMetafieldDefinitionConnection;
@@ -17,6 +18,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMetafieldConnection;
 class ShopifyDiscountAutomaticNode implements ShopifyHasEvents, ShopifyHasMetafieldDefinitions, ShopifyHasMetafields, ShopifyNode
 {
     protected $automaticDiscount;
+    protected $createdAt;
     protected $events;
     protected $id;
     protected $metafield;
@@ -32,6 +34,17 @@ class ShopifyDiscountAutomaticNode implements ShopifyHasEvents, ShopifyHasMetafi
     public function getAutomaticDiscount(): ShopifyDiscountAutomaticApp|ShopifyDiscountAutomaticBasic|ShopifyDiscountAutomaticBxgy|ShopifyDiscountAutomaticFreeShipping|null
     {
         return $this->automaticDiscount;
+    }
+
+    
+    /**
+     * The date and time when the automatic discount was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -102,6 +115,9 @@ class ShopifyDiscountAutomaticNode implements ShopifyHasEvents, ShopifyHasMetafi
             if (isset($data['automaticDiscount']) && $data['automaticDiscount'] !== null) {
                 $instance->automaticDiscount = ShopifyDiscountAutomaticHydrator::fromArray($data['automaticDiscount']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['events']) && $data['events'] !== null) {
                 $instance->events = ShopifyEventConnection::fromArray($data['events']);
             }
@@ -142,6 +158,9 @@ class ShopifyDiscountAutomaticNode implements ShopifyHasEvents, ShopifyHasMetafi
             $data = [];
             if ($this->automaticDiscount !== null) {
                 $data['automaticDiscount'] = ShopifyDiscountAutomaticHydrator::toArray($this->automaticDiscount);
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->events !== null) {
                 $data['events'] = $this->events->asArray();

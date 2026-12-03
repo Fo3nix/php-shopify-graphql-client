@@ -2,12 +2,26 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
+use Carbon\Carbon;
+
 /**
  * Represents a mobile device that Shopify Point of Sale has been installed on.
  */
 class ShopifyPointOfSaleDevice implements ShopifyNode
 {
+    protected $createdAt;
     protected $id;
+
+    
+    /**
+     * The date and time when the point of sale device was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -27,6 +41,9 @@ class ShopifyPointOfSaleDevice implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -53,6 +70,9 @@ class ShopifyPointOfSaleDevice implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->id !== null) {
                 $data['id'] = $this->id;
             }

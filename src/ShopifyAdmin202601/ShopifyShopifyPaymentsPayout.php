@@ -4,8 +4,8 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyShopifyPaymentsBankAccount;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyBusinessEntity;
-use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMoneyV2;
 use Carbon\Carbon;
+use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyMoneyV2;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyShopifyPaymentsPayoutSummary;
 
 /**
@@ -17,6 +17,7 @@ class ShopifyShopifyPaymentsPayout implements ShopifyLegacyInteroperability, Sho
 {
     protected $bankAccount;
     protected $businessEntity;
+    protected $createdAt;
     protected $externalTraceId;
     protected $gross;
     protected $id;
@@ -47,6 +48,17 @@ class ShopifyShopifyPaymentsPayout implements ShopifyLegacyInteroperability, Sho
     public function getBusinessEntity(): ?ShopifyBusinessEntity
     {
         return $this->businessEntity;
+    }
+
+    
+    /**
+     * The date and time when the payout was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -162,6 +174,9 @@ class ShopifyShopifyPaymentsPayout implements ShopifyLegacyInteroperability, Sho
             if (isset($data['businessEntity']) && $data['businessEntity'] !== null) {
                 $instance->businessEntity = ShopifyBusinessEntity::fromArray($data['businessEntity']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['externalTraceId']) && $data['externalTraceId'] !== null) {
                 $instance->externalTraceId = $data['externalTraceId'];
             }
@@ -217,6 +232,9 @@ class ShopifyShopifyPaymentsPayout implements ShopifyLegacyInteroperability, Sho
             }
             if ($this->businessEntity !== null) {
                 $data['businessEntity'] = $this->businessEntity->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->externalTraceId !== null) {
                 $data['externalTraceId'] = $this->externalTraceId;

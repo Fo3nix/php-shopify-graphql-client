@@ -23,7 +23,7 @@ class ShopifySellingPlanPricingPolicyValueInputInputObject extends InputObject
     }
 
     /**
-     * The fixed value for an fixed amount off or a new policy price.
+     * The fixed value for a fixed amount off or a new policy price.
      */
     public function setFixedValue($fixedValue): static
     {

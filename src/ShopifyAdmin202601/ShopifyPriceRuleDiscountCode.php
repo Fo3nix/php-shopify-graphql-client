@@ -3,6 +3,7 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202601\ShopifyApp;
+use Carbon\Carbon;
 
 /**
  * A discount code of a price rule.
@@ -11,6 +12,7 @@ class ShopifyPriceRuleDiscountCode implements ShopifyNode
 {
     protected $app;
     protected $code;
+    protected $createdAt;
     protected $id;
     protected $usageCount;
 
@@ -34,6 +36,17 @@ class ShopifyPriceRuleDiscountCode implements ShopifyNode
     public function getCode(): ?string
     {
         return $this->code;
+    }
+
+    
+    /**
+     * The date and time when the discount code was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -71,6 +84,9 @@ class ShopifyPriceRuleDiscountCode implements ShopifyNode
             if (isset($data['code']) && $data['code'] !== null) {
                 $instance->code = $data['code'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -105,6 +121,9 @@ class ShopifyPriceRuleDiscountCode implements ShopifyNode
             }
             if ($this->code !== null) {
                 $data['code'] = $this->code;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

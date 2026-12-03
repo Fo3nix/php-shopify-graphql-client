@@ -5,7 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202601;
 use GraphQL\SchemaObject\QueryObject;
 
 /**
- * An removal of items from an existing line item on the order.
+ * A removal of items from an existing line item on the order.
  */
 class ShopifyOrderStagedChangeDecrementItemQueryObject extends QueryObject
 {

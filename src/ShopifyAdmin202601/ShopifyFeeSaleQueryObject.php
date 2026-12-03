@@ -22,6 +22,16 @@ class ShopifyFeeSaleQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the sale was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The fee associated with the sale. It can be null if the fee was deleted.
      */
     public function selectFee(?ShopifyFeeSaleFeeArgumentsObject $argsObject = null): ShopifyFeeInterfaceObject

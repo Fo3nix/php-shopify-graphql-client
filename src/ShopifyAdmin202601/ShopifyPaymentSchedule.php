@@ -14,6 +14,7 @@ class ShopifyPaymentSchedule implements ShopifyNode
     protected $amount;
     protected $balanceDue;
     protected $completedAt;
+    protected $createdAt;
     protected $due;
     protected $dueAt;
     protected $id;
@@ -52,6 +53,17 @@ class ShopifyPaymentSchedule implements ShopifyNode
     public function getCompletedAt(): ?Carbon
     {
         return $this->completedAt;
+    }
+
+    
+    /**
+     * The date and time when the payment schedule was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -136,6 +148,9 @@ class ShopifyPaymentSchedule implements ShopifyNode
             if (isset($data['completedAt']) && $data['completedAt'] !== null) {
                 $instance->completedAt = new Carbon($data['completedAt']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['due']) && $data['due'] !== null) {
                 $instance->due = $data['due'];
             }
@@ -185,6 +200,9 @@ class ShopifyPaymentSchedule implements ShopifyNode
             }
             if ($this->completedAt !== null) {
                 $data['completedAt'] = $this->completedAt->toIso8601String();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->due !== null) {
                 $data['due'] = $this->due;
