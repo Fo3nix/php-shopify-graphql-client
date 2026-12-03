@@ -10,6 +10,10 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyCombinedListingUpdateUserErrorCodeEnumObject extends EnumObject
 {
     /**
+     * A bundle product cannot be added as a combined listing child.
+     */
+    const BUNDLE_PRODUCT_CANNOT_BE_CHILD = "BUNDLE_PRODUCT_CANNOT_BE_CHILD";
+    /**
      * Unable to add duplicated products.
      */
     const CANNOT_HAVE_DUPLICATED_PRODUCTS = "CANNOT_HAVE_DUPLICATED_PRODUCTS";

@@ -40,6 +40,16 @@ class ShopifyMarketWebPresenceQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the web presence was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The ShopLocale object for the default locale. When a domain is used, this is the locale that will
      * be used when the domain root is accessed. For example, if French is the default locale,
      * and `example.ca` is the market’s domain, then `example.ca` will load in French.

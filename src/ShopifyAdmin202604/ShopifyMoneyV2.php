@@ -25,7 +25,7 @@ class ShopifyMoneyV2
     
     /**
      * The three-letter currency code that represents a world currency used in a store. Currency codes
-     * include standard [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
+     * include [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
      * and non-standard codes. For example, USD.
      *
      * @return string A ShopifyCurrencyCodeEnumObject value

@@ -10,17 +10,45 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyInventoryTransferCreateAsReadyToShipUserErrorCodeEnumObject extends EnumObject
 {
     /**
-     * The transfer was not found.
+     * Bundled items cannot be used for this operation.
      */
-    const TRANSFER_NOT_FOUND = "TRANSFER_NOT_FOUND";
+    const BUNDLED_ITEM = "BUNDLED_ITEM";
     /**
-     * The list of line items is empty.
+     * A single item can't be listed twice.
      */
-    const ITEMS_EMPTY = "ITEMS_EMPTY";
+    const DUPLICATE_ITEM = "DUPLICATE_ITEM";
+    /**
+     * This request is currently in progress, please try again.
+     */
+    const IDEMPOTENCY_CONCURRENT_REQUEST = "IDEMPOTENCY_CONCURRENT_REQUEST";
+    /**
+     * The same idempotency key cannot be used with different operation parameters.
+     */
+    const IDEMPOTENCY_KEY_PARAMETER_MISMATCH = "IDEMPOTENCY_KEY_PARAMETER_MISMATCH";
+    /**
+     * A previous request with this idempotency key failed. Retry with a new idempotency key.
+     */
+    const IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED = "IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED";
+    /**
+     * The quantity is invalid.
+     */
+    const INVALID_QUANTITY = "INVALID_QUANTITY";
+    /**
+     * One or more tags are not valid.
+     */
+    const INVALID_TAG = "INVALID_TAG";
     /**
      * Current transfer status does not support this operation.
      */
     const INVALID_TRANSFER_STATUS = "INVALID_TRANSFER_STATUS";
+    /**
+     * The item was not found.
+     */
+    const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
+    /**
+     * The list of line items is empty.
+     */
+    const ITEMS_EMPTY = "ITEMS_EMPTY";
     /**
      * The location selected is not active.
      */
@@ -30,53 +58,25 @@ class ShopifyInventoryTransferCreateAsReadyToShipUserErrorCodeEnumObject extends
      */
     const LOCATION_NOT_FOUND = "LOCATION_NOT_FOUND";
     /**
-     * The origin location cannot be the same as the destination location.
+     * A location is required for this operation.
      */
-    const TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION = "TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION";
+    const LOCATION_REQUIRED = "LOCATION_REQUIRED";
     /**
      * The tag exceeds the maximum length.
      */
     const TAG_EXCEEDS_MAX_LENGTH = "TAG_EXCEEDS_MAX_LENGTH";
     /**
-     * One or more tags are not valid.
+     * The transfer was not found.
      */
-    const INVALID_TAG = "INVALID_TAG";
+    const TRANSFER_NOT_FOUND = "TRANSFER_NOT_FOUND";
     /**
-     * A location is required for this operation.
+     * The origin location cannot be the same as the destination location.
      */
-    const LOCATION_REQUIRED = "LOCATION_REQUIRED";
-    /**
-     * This request is currently in progress, please try again.
-     */
-    const IDEMPOTENCY_CONCURRENT_REQUEST = "IDEMPOTENCY_CONCURRENT_REQUEST";
-    /**
-     * A previous request with this idempotency key failed. Retry with a new idempotency key.
-     */
-    const IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED = "IDEMPOTENCY_PREVIOUS_ATTEMPT_FAILED";
-    /**
-     * The same idempotency key cannot be used with different operation parameters.
-     */
-    const IDEMPOTENCY_KEY_PARAMETER_MISMATCH = "IDEMPOTENCY_KEY_PARAMETER_MISMATCH";
-    /**
-     * Bundled items cannot be used for this operation.
-     */
-    const BUNDLED_ITEM = "BUNDLED_ITEM";
+    const TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION = "TRANSFER_ORIGIN_CANNOT_BE_THE_SAME_AS_DESTINATION";
     /**
      * The item does not track inventory.
      */
     const UNTRACKED_ITEM = "UNTRACKED_ITEM";
-    /**
-     * The item was not found.
-     */
-    const ITEM_NOT_FOUND = "ITEM_NOT_FOUND";
-    /**
-     * The quantity is invalid.
-     */
-    const INVALID_QUANTITY = "INVALID_QUANTITY";
-    /**
-     * A single item can't be listed twice.
-     */
-    const DUPLICATE_ITEM = "DUPLICATE_ITEM";
     /**
      * The item is not stocked at the intended location.
      */

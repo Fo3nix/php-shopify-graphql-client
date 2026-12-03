@@ -13,6 +13,7 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyInventoryShipmentTracking;
 class ShopifyInventoryShipment implements ShopifyNode
 {
     protected $barcode;
+    protected $createdAt;
     protected $dateCreated;
     protected $dateReceived;
     protected $dateShipped;
@@ -36,6 +37,17 @@ class ShopifyInventoryShipment implements ShopifyNode
     public function getBarcode(): ?string
     {
         return $this->barcode;
+    }
+
+    
+    /**
+     * The date and time when the inventory shipment was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -191,6 +203,9 @@ class ShopifyInventoryShipment implements ShopifyNode
             if (isset($data['barcode']) && $data['barcode'] !== null) {
                 $instance->barcode = $data['barcode'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['dateCreated']) && $data['dateCreated'] !== null) {
                 $instance->dateCreated = new Carbon($data['dateCreated']);
             }
@@ -255,6 +270,9 @@ class ShopifyInventoryShipment implements ShopifyNode
             $data = [];
             if ($this->barcode !== null) {
                 $data['barcode'] = $this->barcode;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->dateCreated !== null) {
                 $data['dateCreated'] = $this->dateCreated->toIso8601String();

@@ -2,6 +2,8 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
+
 /**
  * The Android mobile platform application.
  */
@@ -9,6 +11,7 @@ class ShopifyAndroidApplication
 {
     protected $appLinksEnabled;
     protected $applicationId;
+    protected $createdAt;
     protected $id;
     protected $sha256CertFingerprints;
 
@@ -32,6 +35,17 @@ class ShopifyAndroidApplication
     public function getApplicationId(): ?string
     {
         return $this->applicationId;
+    }
+
+    
+    /**
+     * The date and time when the mobile platform application was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -69,6 +83,9 @@ class ShopifyAndroidApplication
             if (isset($data['applicationId']) && $data['applicationId'] !== null) {
                 $instance->applicationId = $data['applicationId'];
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -103,6 +120,9 @@ class ShopifyAndroidApplication
             }
             if ($this->applicationId !== null) {
                 $data['applicationId'] = $this->applicationId;
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

@@ -100,7 +100,10 @@ class ShopifyOrderCreateLineItemInputInputObject extends InputObject
     }
 
     /**
-     * Whether the item requires shipping.
+     * Whether the item requires physical delivery or pickup. Set to `true` for physical items, including items
+     * collected at a pickup location, and `false` for non-physical items such as digital products or services.
+     *
+     * If omitted, defaults to `false`. The value isn't inherited from the product variant.
      */
     public function setRequiresShipping($requiresShipping): static
     {

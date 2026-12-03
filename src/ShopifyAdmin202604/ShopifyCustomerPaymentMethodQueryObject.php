@@ -14,6 +14,16 @@ class ShopifyCustomerPaymentMethodQueryObject extends QueryObject
     const OBJECT_NAME = "CustomerPaymentMethod";
 
     /**
+     * The date and time when the customer payment method was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The customer to whom the payment method belongs.
      */
     public function selectCustomer(?ShopifyCustomerPaymentMethodCustomerArgumentsObject $argsObject = null): ShopifyCustomerQueryObject

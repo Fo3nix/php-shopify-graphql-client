@@ -34,7 +34,7 @@ class ShopifyRootMutationProductOptionsDeleteArgumentsObject extends ArgumentsOb
     }
 
     /**
-     * The strategy defines which behavior the mutation should observe,such as how to handle a situation where deleting an option would result in duplicate variants.
+     * The strategy defines which behavior the mutation should observe, such as how to handle a situation where deleting an option would result in duplicate variants.
      */
     public function setStrategy($shopifyProductOptionDeleteStrategy): static
     {

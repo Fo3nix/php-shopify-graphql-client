@@ -42,7 +42,7 @@ class ShopifyWebhookSubscriptionTopicEnumObject extends EnumObject
      */
     const CHANNELS_DELETE = "CHANNELS_DELETE";
     /**
-     * The webhook topic for `checkouts/create` events. Occurs whenever a checkout is created. Requires the `read_orders` scope.
+     * The webhook topic for `checkouts/create` events. Occurs whenever a checkout is created. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, `abandoned_checkout_url` is left out of the payload for apps without access to all four protected customer fields (name, email, phone, and address). The rest of the payload is unchanged. Requires the `read_orders` scope.
      */
     const CHECKOUTS_CREATE = "CHECKOUTS_CREATE";
     /**
@@ -50,7 +50,7 @@ class ShopifyWebhookSubscriptionTopicEnumObject extends EnumObject
      */
     const CHECKOUTS_DELETE = "CHECKOUTS_DELETE";
     /**
-     * The webhook topic for `checkouts/update` events. Occurs whenever a checkout is updated. Requires the `read_orders` scope.
+     * The webhook topic for `checkouts/update` events. Occurs whenever a checkout is updated. Starting December 1, 2026 for public apps, and January 1, 2027 for custom apps, `abandoned_checkout_url` is left out of the payload for apps without access to all four protected customer fields (name, email, phone, and address). The rest of the payload is unchanged. Requires the `read_orders` scope.
      */
     const CHECKOUTS_UPDATE = "CHECKOUTS_UPDATE";
     /**
@@ -190,7 +190,7 @@ class ShopifyWebhookSubscriptionTopicEnumObject extends EnumObject
      */
     const FULFILLMENTS_UPDATE = "FULFILLMENTS_UPDATE";
     /**
-     * The webhook topic for `order_transactions/create` events. Occurs when a order transaction is created or when it's status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders.
+     * The webhook topic for `order_transactions/create` events. Occurs when an order transaction is created or when its status is updated. Only occurs for transactions with a status of success, failure or error. Requires at least one of the following scopes: read_orders, read_marketplace_orders, read_buyer_membership_orders.
      */
     const ORDER_TRANSACTIONS_CREATE = "ORDER_TRANSACTIONS_CREATE";
     /**
@@ -258,7 +258,7 @@ class ShopifyWebhookSubscriptionTopicEnumObject extends EnumObject
     const FULFILLMENT_ORDERS_SCHEDULED_FULFILLMENT_ORDER_READY = "FULFILLMENT_ORDERS_SCHEDULED_FULFILLMENT_ORDER_READY";
     /**
      * The webhook topic for `fulfillment_holds/released` events. Occurs each time that a hold is released from a fulfillment order.
-     * For cases where multiple holds are released from a fulfillment order a the same time, this webhook will trigger for each released hold.
+     * For cases where multiple holds are released from a fulfillment order at the same time, this webhook will trigger for each released hold.
      *  Requires at least one of the following scopes: read_merchant_managed_fulfillment_orders, read_assigned_fulfillment_orders, read_third_party_fulfillment_orders, read_marketplace_fulfillment_orders.
      */
     const FULFILLMENT_HOLDS_RELEASED = "FULFILLMENT_HOLDS_RELEASED";

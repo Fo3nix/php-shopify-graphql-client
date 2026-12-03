@@ -5,6 +5,7 @@ namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyAccessScope;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyImage;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyChannelConnection;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyFailedRequirement;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyAppFeedback;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyAppInstallation;
@@ -23,6 +24,7 @@ class ShopifyApp implements ShopifyNode
     protected $availableAccessScopes;
     protected $banner;
     protected $channels;
+    protected $createdAt;
     protected $description;
     protected $developerName;
     protected $developerType;
@@ -118,6 +120,17 @@ class ShopifyApp implements ShopifyNode
     public function getChannels(): ?ShopifyChannelConnection
     {
         return $this->channels;
+    }
+
+    
+    /**
+     * The date and time when the app was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -477,6 +490,9 @@ class ShopifyApp implements ShopifyNode
             if (isset($data['channels']) && $data['channels'] !== null) {
                 $instance->channels = ShopifyChannelConnection::fromArray($data['channels']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['description']) && $data['description'] !== null) {
                 $instance->description = $data['description'];
             }
@@ -607,6 +623,9 @@ class ShopifyApp implements ShopifyNode
             }
             if ($this->channels !== null) {
                 $data['channels'] = $this->channels->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->description !== null) {
                 $data['description'] = $this->description;

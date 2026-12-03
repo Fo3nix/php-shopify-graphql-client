@@ -26,6 +26,16 @@ class ShopifyCashTransactionActivityQueryObject extends QueryObject
     }
 
     /**
+     * The date and time when the ledger entry of the activity was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * The order transaction associated with the activity.
      */
     public function selectOrderTransaction(?ShopifyCashTransactionActivityOrderTransactionArgumentsObject $argsObject = null): ShopifyOrderTransactionQueryObject

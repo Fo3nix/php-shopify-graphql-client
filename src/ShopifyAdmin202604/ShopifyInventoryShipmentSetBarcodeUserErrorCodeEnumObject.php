@@ -10,10 +10,6 @@ use GraphQL\SchemaObject\EnumObject;
 class ShopifyInventoryShipmentSetBarcodeUserErrorCodeEnumObject extends EnumObject
 {
     /**
-     * The shipment was not found.
-     */
-    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
-    /**
      * This barcode is already assigned to another shipment.
      */
     const BARCODE_DUPLICATE = "BARCODE_DUPLICATE";
@@ -21,4 +17,8 @@ class ShopifyInventoryShipmentSetBarcodeUserErrorCodeEnumObject extends EnumObje
      * Barcode must be 255 characters or less.
      */
     const BARCODE_TOO_LONG = "BARCODE_TOO_LONG";
+    /**
+     * The shipment was not found.
+     */
+    const SHIPMENT_NOT_FOUND = "SHIPMENT_NOT_FOUND";
 }

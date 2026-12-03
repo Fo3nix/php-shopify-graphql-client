@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyShippingLine;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMoneyBag;
 
@@ -10,10 +11,22 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMoneyBag;
  */
 class ShopifyRefundShippingLine implements ShopifyNode
 {
+    protected $createdAt;
     protected $id;
     protected $shippingLine;
     protected $subtotalAmountSet;
     protected $taxAmountSet;
+
+    
+    /**
+     * The date and time when the refund shipping line was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -66,6 +79,9 @@ class ShopifyRefundShippingLine implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -101,6 +117,9 @@ class ShopifyRefundShippingLine implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->id !== null) {
                 $data['id'] = $this->id;
             }

@@ -2,6 +2,7 @@
 
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyReverseDeliveryDeliverableHydrator;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyReverseDeliveryLineItemConnection;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyReverseFulfillmentOrder;
@@ -14,10 +15,22 @@ use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyReverseFulfillmentOrder;
  */
 class ShopifyReverseDelivery implements ShopifyNode
 {
+    protected $createdAt;
     protected $deliverable;
     protected $id;
     protected $reverseDeliveryLineItems;
     protected $reverseFulfillmentOrder;
+
+    
+    /**
+     * The date and time when the reverse delivery was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
+    }
 
     
     /**
@@ -70,6 +83,9 @@ class ShopifyReverseDelivery implements ShopifyNode
         public static function fromArray(array $data): self
         {
             $instance = new self();
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['deliverable']) && $data['deliverable'] !== null) {
                 $instance->deliverable = ShopifyReverseDeliveryDeliverableHydrator::fromArray($data['deliverable']);
             }
@@ -105,6 +121,9 @@ class ShopifyReverseDelivery implements ShopifyNode
         public function asArray(): array
         {
             $data = [];
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
+            }
             if ($this->deliverable !== null) {
                 $data['deliverable'] = ShopifyReverseDeliveryDeliverableHydrator::toArray($this->deliverable);
             }

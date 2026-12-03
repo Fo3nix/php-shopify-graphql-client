@@ -3,16 +3,18 @@
 namespace Fo3nix\ShopifyGraphQL\ShopifyAdmin202604;
 
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyCashActivityConnection;
+use Carbon\Carbon;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyLocation;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyMoneyV2;
 use Fo3nix\ShopifyGraphQL\ShopifyAdmin202604\ShopifyPointOfSaleDeviceConnection;
 
 /**
- * A cash drawer for cash management.
+ * A cash drawer for cash management. Data is returned only if the cash drawer's location has a POS Pro subscription.
  */
 class ShopifyCashDrawer implements ShopifyNode
 {
     protected $cashActivities;
+    protected $createdAt;
     protected $id;
     protected $location;
     protected $name;
@@ -25,13 +27,24 @@ class ShopifyCashDrawer implements ShopifyNode
 
     
     /**
-     * The activities on the cash drawer.
+     * The activities on the cash drawer. Activities from payment sessions at a location without a POS Pro subscription aren't returned.
      *
      * @return ShopifyCashActivityConnection
      */
     public function getCashActivities(): ?ShopifyCashActivityConnection
     {
         return $this->cashActivities;
+    }
+
+    
+    /**
+     * The date and time when the cash drawer was created.
+     *
+     * @return Carbon
+     */
+    public function getCreatedAt(): ?Carbon
+    {
+        return $this->createdAt;
     }
 
     
@@ -143,6 +156,9 @@ class ShopifyCashDrawer implements ShopifyNode
             if (isset($data['cashActivities']) && $data['cashActivities'] !== null) {
                 $instance->cashActivities = ShopifyCashActivityConnection::fromArray($data['cashActivities']);
             }
+            if (isset($data['createdAt']) && $data['createdAt'] !== null) {
+                $instance->createdAt = new Carbon($data['createdAt']);
+            }
             if (isset($data['id']) && $data['id'] !== null) {
                 $instance->id = $data['id'];
             }
@@ -195,6 +211,9 @@ class ShopifyCashDrawer implements ShopifyNode
             $data = [];
             if ($this->cashActivities !== null) {
                 $data['cashActivities'] = $this->cashActivities->asArray();
+            }
+            if ($this->createdAt !== null) {
+                $data['createdAt'] = $this->createdAt->toIso8601String();
             }
             if ($this->id !== null) {
                 $data['id'] = $this->id;

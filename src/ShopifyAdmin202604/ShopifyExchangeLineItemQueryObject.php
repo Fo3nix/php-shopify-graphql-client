@@ -12,6 +12,16 @@ class ShopifyExchangeLineItemQueryObject extends QueryObject
     const OBJECT_NAME = "ExchangeLineItem";
 
     /**
+     * The date and time when the exchange line item was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * A globally-unique ID.
      */
     public function selectId(): static

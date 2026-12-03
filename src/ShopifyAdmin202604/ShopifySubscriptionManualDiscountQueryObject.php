@@ -12,6 +12,16 @@ class ShopifySubscriptionManualDiscountQueryObject extends QueryObject
     const OBJECT_NAME = "SubscriptionManualDiscount";
 
     /**
+     * The date and time when the subscription discount was created.
+     */
+    public function selectCreatedAt(): static
+    {
+        $this->selectField("createdAt");
+
+        return $this;
+    }
+
+    /**
      * Entitled line items used to apply the subscription discount on.
      */
     public function selectEntitledLines(?ShopifySubscriptionManualDiscountEntitledLinesArgumentsObject $argsObject = null): ShopifySubscriptionDiscountEntitledLinesQueryObject
