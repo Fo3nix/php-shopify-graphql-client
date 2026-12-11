@@ -1,7 +1,14 @@
-# Typed Shopify GraphQL Client Library
-This is a strongly-typed PHP client library for interacting with the Shopify GraphQL API. For every GraphQL object, we have generated corresponding query builders and result classes, enabling a fluent, intuitive, and type-safe development experience.
+# PHP Shopify GraphQL Client
 
-Stop guessing field names and start leveraging your IDE's autocompletion!
+A typed PHP client for the Shopify GraphQL Admin API. Every object in Shopify's schema gets a generated query builder and result class, so queries are composed as PHP objects and responses are hydrated into typed classes.
+
+Stop guessing field names and start leveraging your IDE's autocompletion.
+
+## Scope
+
+This package covers the GraphQL Admin API: composing queries and mutations, and reading the results. It does not implement the app lifecycle — OAuth, token exchange, session-token verification, HMAC-verified webhooks or billing. Use [`shopify/shopify-app-php`](https://github.com/Shopify/shopify-app-php) for those and pass the access token it gives you into the client used below.
+
+The transport is `GraphQL\Client` from [`pavel-paliy/php-graphql-client`](https://github.com/PavelPaliy/php-graphql-client), installed as a dependency of the generator. Retry, backoff and rate-limit throttling are the caller's responsibility in this version.
 
 ## Supported Shopify GraphQL APIs
 Classes are generated for every Admin API version Shopify currently supports, each in its own namespace:
@@ -20,15 +27,18 @@ A monthly workflow regenerates these from Shopify's schemas, adds new versions a
 
 ## Features
 - **Fluent Query Builder:** Construct complex GraphQL queries with a simple and readable PHP object interface.
-- **Mutations:** Every mutation is available on `ShopifyRootMutationQueryObject`, with typed argument and input objects.
+- **Mutations:** Every mutation is available on `ShopifyRootMutationQueryObject`, with generated argument and input objects.
 - **Interfaces and Unions:** Select type-specific fields with `on{Type}()` inline fragments; results are hydrated into their concrete class.
-- **Native Types and Docs:** Getters, setters and selectors use native PHP types and carry Shopify's schema descriptions as PHPDoc.
-- **Strongly-Typed Result Objects:** Automatically map API responses to dedicated PHP classes.
+- **Typed Selectors and Getters:** Query selectors, result getters and their parameters use native PHP types, and every field carries Shopify's schema description as PHPDoc.
+- **Hydration:** `fromArray()` maps a decoded response into a typed object graph, including nested objects, connections and inline fragments.
 - **IDE Autocompletion:** Get full autocompletion for queries and results, reducing errors and speeding up development.
-- **Automatic Type Handling:** Includes automatic handling of date/time fields with Carbon and recursive handling of nested objects.
+- **Automatic Type Handling:** Date and time fields are returned as `Carbon` instances, and nested objects are hydrated recursively.
 
 ## Installation
-`composer require fo3nix/shopify-graphql-php-app`
+
+```bash
+composer require fo3nix/php-shopify-graphql-client
+```
 
 ## Usage
 ### Example: Query Builder and Execution
@@ -157,3 +167,8 @@ Version 2 is generated with `fo3nix/php-graphql-oqm` v2, which brings breaking c
 - Selectors of fields with required arguments take a mandatory arguments object, and missing required values throw a `MissingRequiredValueException` before the request is sent.
 - Falsy input values (`false`, `0`, `""`, `[]`) are now sent instead of being omitted.
 - Union selections include `__typename`, and interface/union results are hydrated into their concrete class.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+

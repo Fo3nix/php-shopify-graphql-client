@@ -1,8 +1,17 @@
 {
-    "name": "fo3nix/shopify-graphql-php-app",
-    "description": "A PHP Library to interact with the GraphQLAdmin API of Shopify",
+    "name": "fo3nix/php-shopify-graphql-client",
+    "description": "A typed PHP client for the Shopify GraphQL Admin API",
     "type": "library",
-    "license": "GPL-3.0-only",
+    "license": "MIT",
+    "keywords": [
+        "shopify",
+        "shopify-api",
+        "graphql",
+        "graphql-client",
+        "admin-api",
+        "code-generation"
+    ],
+    "homepage": "https://github.com/Fo3nix/php-shopify-graphql-client",
     "autoload": {
         "psr-4": {
             "Fo3nix\\ShopifyGraphQL\\": "src/"
